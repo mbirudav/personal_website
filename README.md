@@ -30,6 +30,11 @@ Vercel project settings → Environment Variables:
 
 Changing `EDIT_PASSWORD` or `SESSION_SECRET` signs every browser out. Redeploy after changing them.
 
+Your copy of the password lives in `.env.owner` (never committed or uploaded). Keep it out of `.env.local`: `vercel link`, `vercel env pull` and `vercel blob create-store` rewrite `.env.local` and drop anything not stored on Vercel.
+
+To change the password: edit `.env.owner`, then
+`vercel env add EDIT_PASSWORD production --value "$(grep ^EDIT_PASSWORD= .env.owner | cut -d= -f2-)" --sensitive --force --yes && vercel deploy --prod`.
+
 ## Blog posts and projects
 
 Every post has its own page (`#/blog/<slug>`), and so does every project (`#/projects/<slug>`). The music keeps playing while you read.
