@@ -1,0 +1,17 @@
+{
+  "name": "personal-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "vendor": "esbuild scripts/blob-entry.js --bundle --minify --format=iife --global-name=BlobUpload --platform=browser --outfile=js/vendor/blob-upload.js"
+  },
+  "dependencies": {
+    "@upstash/redis": "1.41.0",
+    "@vercel/blob": "2.9.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}
