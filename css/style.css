@@ -1,16 +1,16 @@
 /* =========================================================
    Tokens
-   Plain page: black serif on white, gray for anything secondary.
+   Plain page: white serif on black, gray for anything secondary.
    The editor (owner only) reuses these and keeps a red accent.
    ========================================================= */
 :root {
-  --paper: #ffffff;
-  --paper-2: #f3f3f1;
-  --ink: #111111;
-  --ink-2: #333333;
-  --muted: #666666;
-  --rule: #cccccc;
-  --accent: #b3261e;
+  --paper: #000000;
+  --paper-2: #161616;
+  --ink: #f2f2f2;
+  --ink-2: #d0d0d0;
+  --muted: #8e8e8e;
+  --rule: #333333;
+  --accent: #ff6b5e;
 
   --serif: "Times New Roman", Times, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
@@ -34,8 +34,8 @@
   --topbar-h: 0px;         /* the top bar scrolls with the page */
   --overview-h: 0px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  color-scheme: light;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
 }
 @media (min-width: 720px) { :root { --gutter: 48px; } }
 
@@ -99,19 +99,24 @@ main { max-width: calc(var(--measure) + var(--record-gap) + var(--record) + 2 * 
 }
 .platter {
   position: absolute; inset: 0; border-radius: 50%;
-  background: repeating-radial-gradient(circle at 50% 50%, #121212 0 1.2px, #222 1.2px 2.8px);
+  background: repeating-radial-gradient(circle at 50% 50%, #141414 0 1.2px, #252525 1.2px 2.8px);
+  box-shadow: 0 0 0 1px #2c2c2c;
   will-change: transform;
 }
 .platter .label {
   position: absolute; inset: 33%; border-radius: 50%;
   display: flex; flex-direction: column; align-items: center; justify-content: space-between;
   padding: 3.5cqw 0 3.5cqw;
-  background: var(--paper); color: var(--ink);
+  background: var(--ink); color: var(--paper);
   font: italic 400 6.5cqw / 1 var(--serif);
 }
-.platter .label small { font: 400 3.4cqw / 1 var(--serif); font-style: normal; letter-spacing: 0.08em; color: var(--muted); }
-.platter .label::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--ink); }
-.platter .marker { position: absolute; left: 50%; top: 4%; width: 2px; height: 14%; margin-left: -1px; background: var(--paper); }
+.platter .label small { font: 400 3.4cqw / 1 var(--serif); font-style: normal; letter-spacing: 0.08em; color: #555; }
+.platter .label::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5); z-index: 1; }
+.platter .marker { position: absolute; left: 50%; top: 4%; width: 2px; height: 14%; margin-left: -1px; background: var(--ink); }
+/* Album cover of the song playing, as the record's label. */
+.platter .label.has-cover { inset: 27%; padding: 0; background: var(--paper-2); }
+.platter .label.has-cover > :not(.cover) { display: none; }
+.platter .label .cover { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .name { margin: 0; font: 700 var(--t-h2) / 1.2 var(--serif); }
 .tagline { margin: var(--s3) 0 0; color: var(--ink-2); }
 .about { margin: var(--s4) 0 0; white-space: pre-line; }
@@ -215,7 +220,7 @@ body.is-editing [contenteditable]:focus { outline: 2px solid var(--accent); back
 .ed-label { font: 400 var(--t-label) / var(--lh-label) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .ed-field input, .ed-field textarea {
   width: 100%; padding: var(--s1); border: 1px solid var(--rule); border-radius: 0;
-  background: #fbf9f4; color: var(--ink);
+  background: var(--paper-2); color: var(--ink);
   font: 400 var(--t-small) / var(--lh-small) var(--sans);
 }
 .ed-field textarea { resize: vertical; }

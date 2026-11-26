@@ -86,7 +86,7 @@ body.is-editing [data-placeholder]:empty::before { content: attr(data-placeholde
 .wr-sep { width: 1px; height: var(--s3); background: var(--rule); }
 .wr-area {
   display: block; width: 100%; min-height: 400px; margin-top: var(--s2); padding: var(--s2);
-  border: 1px solid var(--rule); border-radius: 0; background: #fbf9f4; color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 0; background: var(--paper-2); color: var(--ink);
   font: 400 var(--t-lead) / var(--lh-lead) var(--serif); resize: none; overflow: hidden;
 }
 .wr-area:focus { outline: none; border-color: var(--ink); }
@@ -120,13 +120,13 @@ body.is-editing .b-body:empty, body.is-editing .about:empty, body.is-editing .ta
   width: min(400px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--ink);
   background: var(--paper); color: var(--ink);
 }
-.signin::backdrop { background: rgba(23, 22, 20, 0.45); }
+.signin::backdrop { background: rgba(0, 0, 0, 0.7); }
 .signin-form { display: grid; gap: var(--s1); padding: var(--s4); }
 .signin-title { margin: 0 0 var(--s2); font: 400 var(--t-h4) / 1 var(--serif); }
 .signin-form label { font: 400 var(--t-label) / var(--lh-label) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .signin-form input {
   height: var(--s5); padding: 0 var(--s1); border: 1px solid var(--rule); border-radius: 0;
-  background: #fbf9f4; color: var(--ink); font: 400 var(--t-body) / 1 var(--sans);
+  background: var(--paper-2); color: var(--ink); font: 400 var(--t-body) / 1 var(--sans);
 }
 .signin-form input:focus { outline: none; border-color: var(--ink); }
 .signin-status { min-height: var(--lh-label); margin: 0; font-size: var(--t-label); line-height: var(--lh-label); color: var(--accent); }

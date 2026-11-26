@@ -34,9 +34,12 @@
       .map((s) => ({ ...s, id: Site.parseTrackId(s && s.url) }))
       .filter((s) => s.id);
 
-  const titles = new Map();
-  /** Track title via Spotify's public oEmbed endpoint (no key, CORS open). Resolves "" on failure. */
-  Site.fetchTrackTitle = function fetchTrackTitle(id) {
+  const titles = new Map(); // track id -> Promise<{title, cover}>
+  // Album art only from Spotify's image servers.
+  const COVER_RE = /^https:\/\/([a-z0-9-]+\.)*(spotifycdn\.com|scdn\.co)\//i;
+
+  /** Title and album cover for a track, from Spotify's public oEmbed (no key, CORS open). Cached. */
+  Site.fetchTrackInfo = function fetchTrackInfo(id) {
     if (titles.has(id)) return titles.get(id);
     const url = `https://open.spotify.com/oembed?url=${encodeURIComponent(`https://open.spotify.com/track/${id}`)}`;
     const pending = fetch(url)
@@ -44,15 +47,20 @@
         if (!r.ok) throw new Error(`oEmbed returned ${r.status}`);
         return r.json();
       })
-      .then((j) => (typeof j.title === "string" ? j.title : ""))
+      .then((j) => ({
+        title: typeof j.title === "string" ? j.title : "",
+        cover: typeof j.thumbnail_url === "string" && COVER_RE.test(j.thumbnail_url) ? j.thumbnail_url : "",
+      }))
       .catch((err) => {
-        console.warn(`Could not fetch the title for track ${id}:`, err);
+        console.warn(`Could not fetch details for track ${id}:`, err);
         titles.delete(id);
-        return "";
+        return { title: "", cover: "" };
       });
     titles.set(id, pending);
     return pending;
   };
+
+  Site.fetchTrackTitle = (id) => Site.fetchTrackInfo(id).then((info) => info.title);
 
   let apiPromise = null;
   function loadApi() {

@@ -174,8 +174,8 @@
     setupHotkeys();
     setupPlay(engine);
     setupTrackInfo(engine);
-    setupAutoplay(engine);
     Site.createTurntable({ engine });
+    setupAutoplay(engine);
     Site.reader.init();
     if (Site.initEditor) Site.initEditor(Site.store);
   }

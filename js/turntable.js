@@ -1,7 +1,7 @@
 /*
  * turntable.js — the record next to the intro. It spins at 33⅓ rpm while music
- * plays and coasts to a stop when it pauses. Drag it to scratch; click it to
- * play or pause.
+ * plays and coasts to a stop when it pauses. The label shows the album cover
+ * of the song playing. Drag it to scratch; click it to play or pause.
  */
 (function () {
   "use strict";
@@ -19,6 +19,32 @@
     if (!jog || !platter) return;
 
     let angle = 0, speed = 0, drag = null, last = performance.now();
+
+    const label = platter.querySelector(".label");
+    const cover = Site.el("img", { class: "cover", alt: "", decoding: "async" });
+    cover.hidden = true;
+    cover.addEventListener("load", () => { cover.hidden = false; label.classList.add("has-cover"); });
+    cover.addEventListener("error", () => showCover(""));
+    label.prepend(cover);
+    function showCover(src) {
+      if (!src) {
+        cover.hidden = true;
+        cover.removeAttribute("src");
+        label.classList.remove("has-cover");
+        return;
+      }
+      if (cover.getAttribute("src") !== src) cover.src = src; // the load handler reveals it
+    }
+    if (engine.kind === "spotify") {
+      const coverFor = (song) => {
+        if (!song) return;
+        Site.fetchTrackInfo(song.id).then((info) => {
+          if (engine.current() === song) showCover(info.cover);
+        });
+      };
+      engine.onTrack(coverFor);
+      coverFor(engine.current());
+    }
 
     const pointerAngle = (e) => {
       const r = jog.getBoundingClientRect();
