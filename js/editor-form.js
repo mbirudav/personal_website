@@ -10,7 +10,7 @@
 
   const GROUPS = [
     { title: "Music", keys: ["music"] },
-    { title: "Basics", keys: ["name", "tagline", "about", "footer"] },
+    { title: "Basics", keys: ["name", "tagline", "about", "initials", "footer"] },
     { title: "Projects", keys: ["projects"] },
     { title: "Blog posts", keys: ["posts"] },
     { title: "People", keys: ["people"] },
@@ -38,6 +38,7 @@
     media: "Upload here or on the project's page (open it while editing).",
     body: "Markdown. Easier to write on the page itself: open it while editing.",
     about: "The paragraph under your name. Blank lines split paragraphs; on the page, Enter adds a line.",
+    initials: "The letters on the record's label.",
     slug: "The page address (#/blog/<slug>). Filled in from the title when you first save; change it only if you want a new address.",
     href: "Link: https://… or # for none.",
     stack: "One item per line.",

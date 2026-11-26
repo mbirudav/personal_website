@@ -28,9 +28,17 @@
 
   <main id="main">
     <section id="intro" class="intro" data-section>
-      <h1 class="name" id="heroTitle" data-path="name" data-render="title">Your Name</h1>
-      <p class="tagline" data-path="tagline"></p>
-      <p class="about" data-path="about" data-multiline></p>
+      <div class="intro-text">
+        <h1 class="name" id="heroTitle" data-path="name" data-render="title">Your Name</h1>
+        <p class="tagline" data-path="tagline"></p>
+        <p class="about" data-path="about" data-multiline></p>
+      </div>
+      <div class="jog" id="jog" role="button" tabindex="0" aria-label="Record. Click to play or pause the music; drag to scratch.">
+        <div class="platter" id="platter">
+          <div class="label"><span data-path="initials">MB</span><small>33⅓</small></div>
+          <div class="marker"></div>
+        </div>
+      </div>
     </section>
 
     <section id="blog" class="section" data-section>
@@ -73,6 +81,7 @@
   <script src="js/beat.js"></script>
   <script src="js/spotify.js"></script>
   <script src="js/render.js"></script>
+  <script src="js/turntable.js"></script>
   <script src="js/reader.js"></script>
   <script src="js/writer.js"></script>
   <script src="js/editor-form.js"></script>

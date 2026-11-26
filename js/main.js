@@ -106,7 +106,7 @@
    */
   function setupAutoplay(engine) {
     if (Site.getIn(Site.store.get(), "music.autoplay") === false) return;
-    const SKIP = ".editor, .edit-toggle, [data-play], #nextBtn, .player"; // these have their own handlers
+    const SKIP = ".editor, .edit-toggle, [data-play], #nextBtn, .player, .jog"; // these have their own handlers
     const SKIP_KEYS = new Set(["Tab", "Escape", "Shift", "Meta", "Control", "Alt"]);
     const events = ["click", "keydown"];
     const off = () => events.forEach((t) => document.removeEventListener(t, onGesture, true));
@@ -175,6 +175,7 @@
     setupPlay(engine);
     setupTrackInfo(engine);
     setupAutoplay(engine);
+    Site.createTurntable({ engine });
     Site.reader.init();
     if (Site.initEditor) Site.initEditor(Site.store);
   }
