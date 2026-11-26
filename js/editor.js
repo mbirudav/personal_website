@@ -64,7 +64,9 @@
     return ["posts", "projects"].reduce((acc, list) => {
       const items = acc[list] || [];
       const keys = Site.routeKeys(items, list === "posts" ? "post" : "project");
-      return Site.setIn(acc, list, items.map((item, i) => (item.slug ? item : { ...item, slug: keys[i] })));
+      // A "[TODO…]" title is a stand-in, so its address waits for the real title.
+      const keep = (item) => item.slug || /^\s*\[TODO/i.test(item.title || "");
+      return Site.setIn(acc, list, items.map((item, i) => (keep(item) ? item : { ...item, slug: keys[i] })));
     }, draft);
   }
 
@@ -366,7 +368,8 @@
 
     document.addEventListener("keydown", (e) => {
       const inField = e.target.closest && e.target.closest("[contenteditable]");
-      if (editing && e.key === "Enter" && inField) {
+      // Enter finishes a one-line field; multi-line fields (the intro) take a new line.
+      if (editing && e.key === "Enter" && inField && !inField.closest("[data-multiline]")) {
         e.preventDefault();
         e.target.blur();
       }

@@ -3,13 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name</title>
-  <meta name="description" content="Projects, writing, people, and core beliefs.">
-  <meta name="theme-color" content="#f2eee5">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23171614'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d93a1a'/%3E%3Ccircle cx='16' cy='16' r='1.4' fill='%23f2eee5'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <title>Maruthi Birudavolu</title>
+  <meta name="description" content="Maruthi Birudavolu: writing, projects, people, and what I believe.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='24' font-family='Times New Roman,serif' font-size='24' font-weight='700' text-anchor='middle'%3Em%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/reader.css">
 </head>
@@ -17,134 +14,46 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="topbar">
-    <a class="brand" href="#intro" aria-label="Back to top">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name" data-path="name">Your Name</span>
-    </a>
-    <nav class="cues" aria-label="Sections">
-      <a class="cue" href="#intro" data-cue="1"><span class="cue-key">A</span><span class="cue-label">Intro</span></a>
-      <a class="cue" href="#projects" data-cue="2"><span class="cue-key">B</span><span class="cue-label">Projects</span></a>
-      <a class="cue" href="#blog" data-cue="3"><span class="cue-key">C</span><span class="cue-label">Blog</span></a>
-      <a class="cue" href="#people" data-cue="4"><span class="cue-key">D</span><span class="cue-label">People</span></a>
-      <a class="cue" href="#beliefs" data-cue="5"><span class="cue-key">E</span><span class="cue-label">Beliefs</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a class="cue" href="#intro" data-cue="1">home</a>
+      <a class="cue" href="#blog" data-cue="2">writing</a>
+      <a class="cue" href="#projects" data-cue="3">projects</a>
+      <a class="cue" href="#people" data-cue="4">people</a>
+      <a class="cue" href="#beliefs" data-cue="5">beliefs</a>
     </nav>
-    <button class="play-mini" type="button" data-play aria-pressed="false" aria-label="Play the beat">
-      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-    </button>
+    <span class="now-track" id="trackVal" aria-live="polite"></span>
+    <button class="play-mini" type="button" data-play aria-pressed="false" aria-label="Play the music"><span class="txt" data-path="ui.play">play</span></button>
+    <button class="next-mini" type="button" id="nextBtn" hidden><span data-path="ui.next">skip</span></button>
   </header>
-  <div class="overview" title="The page is the track. Click or drag to scrub.">
-    <canvas id="overview" aria-hidden="true"></canvas>
-  </div>
 
   <main id="main">
-    <!-- A · INTRO -->
-    <section id="intro" class="hero" data-section>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="kicker" data-path="ui.kicker">Side A · Track 01</p>
-          <h1 class="hero-title" id="heroTitle" data-path="name" data-render="title">Your Name</h1>
-          <p class="hero-tag" data-path="tagline"></p>
-          <div class="hero-actions">
-            <button class="btn-play" type="button" data-play aria-pressed="false" aria-label="Play the beat">
-              <span class="icon">
-                <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-              </span>
-              <span class="txt" data-path="ui.play">Play the set</span>
-            </button>
-            <button class="btn-ghost" type="button" id="nextBtn" hidden><span data-path="ui.next">Next track</span></button>
-            <a class="btn-ghost" href="#projects" data-path="ui.seeWork">See the work</a>
-          </div>
-        </div>
-
-        <div class="hero-deck">
-          <div class="jog" id="jog" role="img" aria-label="Turntable platter. Drag to scratch.">
-            <div class="jog-ring"></div>
-            <div class="platter" id="platter">
-              <div class="label"><span data-path="initials">YN</span><small>33⅓</small></div>
-              <div class="marker"></div>
-            </div>
-          </div>
-          <dl class="readout" aria-label="Deck display">
-            <div><dt>BPM</dt><dd id="bpmVal">124.00</dd></div>
-            <div><dt>Key</dt><dd id="keyVal">8A</dd></div>
-            <div><dt>Time</dt><dd id="timeVal">00:00.0</dd></div>
-            <div><dt>Beat</dt><dd class="phase" id="phase" aria-hidden="true"><i></i><i></i><i></i><i></i></dd></div>
-          </dl>
-          <p class="readout-track" id="trackVal"></p>
-          <div class="player" id="player" hidden><div id="spotifyMount"></div></div>
-        </div>
-      </div>
-
-      <div class="wrap"><dl class="hero-meta" id="heroMeta"></dl></div>
-
-      <div class="wave-strip" aria-hidden="true">
-        <canvas id="wave"></canvas>
-        <span class="wave-label">Deck 1 · drag the record to scrub</span>
-      </div>
+    <section id="intro" class="intro" data-section>
+      <h1 class="name" id="heroTitle" data-path="name" data-render="title">Your Name</h1>
+      <p class="tagline" data-path="tagline"></p>
+      <p class="about" data-path="about" data-multiline></p>
     </section>
 
-    <!-- B · PROJECTS -->
-    <section id="projects" class="section" data-section>
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="sec-index"><span class="sec-key">B</span>02 / 05</p>
-          <h2 class="sec-title" data-path="ui.sections.projects">Projects</h2>
-          <p class="sec-note" data-path="notes.projects"></p>
-        </header>
-        <div id="feature"></div>
-        <ol class="disco-list" id="discoList"></ol>
-      </div>
-    </section>
-
-    <!-- C · BLOG -->
     <section id="blog" class="section" data-section>
-      <div class="wrap split">
-        <header class="sec-head split-head reveal">
-          <p class="sec-index"><span class="sec-key">C</span>03 / 05</p>
-          <h2 class="sec-title" data-path="ui.sections.blog">Blog</h2>
-          <p class="sec-note" data-path="notes.blog"></p>
-          <button class="ed-btn primary ed-only" type="button" data-new-post>New post</button>
-        </header>
-        <ol class="setlist" id="setlist"></ol>
+      <div class="sec-head">
+        <h2 class="sec-title" data-path="ui.sections.blog">Writing</h2>
+        <button class="ed-btn ed-only" type="button" data-new-post>New post</button>
       </div>
+      <ol class="rows" id="setlist"></ol>
     </section>
 
-    <!-- D · PEOPLE -->
+    <section id="projects" class="section" data-section>
+      <div class="sec-head"><h2 class="sec-title" data-path="ui.sections.projects">Projects</h2></div>
+      <ol class="rows" id="projectList"></ol>
+    </section>
+
     <section id="people" class="section" data-section>
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="sec-index"><span class="sec-key">D</span>04 / 05</p>
-          <h2 class="sec-title" data-path="ui.sections.people">People</h2>
-          <p class="sec-note" data-path="notes.people"></p>
-        </header>
-        <div class="lineup reveal">
-          <div class="lineup-acts" id="lineupActs"></div>
-          <div class="stage" aria-live="polite">
-            <span class="stage-led" aria-hidden="true"></span>
-            <span class="stage-lbl">On stage</span>
-            <strong class="stage-name" id="stageName" data-path="ui.lineupHint">Select a name</strong>
-            <span class="stage-role" id="stageRole"></span>
-            <span class="stage-note" id="stageNote"></span>
-          </div>
-        </div>
-      </div>
+      <div class="sec-head"><h2 class="sec-title" data-path="ui.sections.people">People</h2></div>
+      <ul class="rows" id="peopleList"></ul>
     </section>
 
-    <!-- E · CORE BELIEFS -->
     <section id="beliefs" class="section" data-section>
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="sec-index"><span class="sec-key">E</span>05 / 05</p>
-          <h2 class="sec-title" data-path="ui.sections.beliefs">Core beliefs</h2>
-          <p class="sec-note" data-path="notes.beliefs"></p>
-        </header>
-        <div class="mixer reveal" id="mixer">
-          <div class="channels" id="channels" aria-label="Belief channels"></div>
-          <article class="belief-view" id="beliefView" aria-live="polite"></article>
-        </div>
-      </div>
+      <div class="sec-head"><h2 class="sec-title" data-path="ui.sections.beliefs">Beliefs</h2></div>
+      <ol class="beliefs" id="beliefList"></ol>
     </section>
 
     <!-- One post or project, at #/blog/<slug> or #/projects/<slug> -->
@@ -152,17 +61,9 @@
   </main>
 
   <footer class="outro">
-    <div class="wrap outro-grid">
-      <div class="outro-main">
-        <p class="kicker" data-path="ui.outroKicker">Outro · Contact</p>
-        <a class="contact-email" id="contactEmail" href="#"></a>
-      </div>
-      <nav class="links" id="contactLinks" aria-label="Elsewhere"></nav>
-    </div>
-    <div class="wrap fine">
-      <span data-path="footer"></span>
-      <a href="#intro" data-path="ui.backToTop">Back to cue A ↑</a>
-    </div>
+    <p class="contact"><a id="contactEmail" href="#"></a><span id="contactLinks"></span></p>
+    <div class="player" id="player" hidden><div id="spotifyMount"></div></div>
+    <p class="fine" data-path="footer"></p>
   </footer>
 
   <script src="js/content.js"></script>
@@ -174,9 +75,6 @@
   <script src="js/render.js"></script>
   <script src="js/reader.js"></script>
   <script src="js/writer.js"></script>
-  <script src="js/deck.js"></script>
-  <script src="js/overview.js"></script>
-  <script src="js/mixer.js"></script>
   <script src="js/editor-form.js"></script>
   <script src="js/editor.js"></script>
   <script src="js/main.js"></script>

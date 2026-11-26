@@ -1,12 +1,15 @@
 /*
  * render.js — turns content into DOM.
- * Every text that comes from content.js carries data-path="<dotted path>",
+ * Every text that comes from content carries data-path="<dotted path>",
  * which is how the in-page editor knows what to update.
  */
 (function () {
   "use strict";
   const Site = window.Site;
-  const { el, pad2, safeHref } = Site; // media.js adds coverMedia, mediaNode, routeKeys
+  const { el, safeHref } = Site; // media.js adds routeKeys
+
+  const NO_LINK = new Set(["", "#"]);
+  const hasLink = (href) => !NO_LINK.has(String(href || "").trim());
 
   /** Fill every static [data-path] element in the HTML from content. */
   function bindPaths(c) {
@@ -17,141 +20,78 @@
     document.title = c.name;
   }
 
-  /** Hero title: last word in italic. */
   Site.renderTitle = function renderTitle(name) {
-    const h1 = Site.byId("heroTitle");
-    const words = String(name || "").split(/\s+/).filter(Boolean);
-    h1.textContent = "";
-    if (words.length < 2) return void (h1.textContent = name);
-    h1.append(`${words.slice(0, -1).join(" ")} `, el("em", { text: words[words.length - 1] }));
+    Site.byId("heroTitle").textContent = String(name || "");
   };
 
-  function renderMeta(meta) {
-    const root = Site.byId("heroMeta");
-    (meta || []).forEach((m, i) =>
-      root.append(
-        el("div", null, [
-          el("dt", { text: m.label, "data-path": `meta.${i}.label` }),
-          el("dd", { text: m.value, "data-path": `meta.${i}.value` }),
-        ])
-      )
-    );
+  /** One line of a list: title, a gray subtitle, and something gray on the right. */
+  function row(tag, attrs, { title, sub, side, note }) {
+    return el(tag, { class: "row", ...attrs }, [
+      el("span", { class: "row-main" }, [
+        el("span", { class: "row-title", text: title.text, "data-path": title.path }),
+        sub ? el("span", { class: "row-sub", text: sub.text, "data-path": sub.path }) : null,
+        note ? el("span", { class: "row-note", text: note.text, "data-path": note.path }) : null,
+      ].filter(Boolean)),
+      side ? el("span", { class: "row-date", text: side.text, "data-path": side.path }) : null,
+    ].filter(Boolean));
   }
 
-  const stackLine = (stack) => (stack || []).join(" / ");
-
-  function sleeveContent(p) {
-    const cover = Site.coverMedia(p.media);
-    const node = cover && Site.mediaNode(cover.src, cover.caption || `Screenshot of ${p.title}`, { cover: true });
-    if (node) return node;
-    return el("div", { class: "ph" }, [el("span", { text: "Screenshot or video" }), el("span", { text: "open the project and add media" })]);
-  }
-
-  function renderFeature(p, href, revealed) {
-    const root = Site.byId("feature");
-    root.textContent = "";
-    root.append(
-      el("article", { class: `feature reveal${revealed ? " in" : ""}` }, [
-        el("a", { class: "feature-fig", href, "aria-label": p.title }, [
-          el("div", { class: "disc", "aria-hidden": "true" }, [el("div", { class: "disc-spin" }, [el("span", { class: "disc-label" })])]),
-          el("div", { class: "sleeve" }, [sleeveContent(p)]),
-        ]),
-        el("div", { class: "feature-text" }, [
-          el("p", { class: "kicker" }, [
-            el("span", { text: p.cat, "data-path": "projects.0.cat" }),
-            " · ",
-            el("span", { text: p.year, "data-path": "projects.0.year" }),
-            " · Featured",
-          ]),
-          el("h3", { class: "feature-title", text: p.title, "data-path": "projects.0.title" }),
-          el("p", { class: "feature-blurb", text: p.blurb, "data-path": "projects.0.blurb" }),
-          el("p", { class: "stack", text: stackLine(p.stack) }),
-          el("a", { class: "text-link", href, text: "View project" }),
-        ]),
-      ])
-    );
-  }
-
-  function renderProjects(list, revealed) {
-    const root = Site.byId("discoList");
-    root.textContent = "";
-    Site.byId("feature").textContent = "";
-    if (!list.length) return;
-    const keys = Site.routeKeys(list, "project");
-    renderFeature(list[0], Site.projectHref(keys[0]), revealed);
-    list.slice(1).forEach((p, k) => {
-      const i = k + 1;
-      root.append(
-        el("li", null, [
-          el("a", { class: `disco-row reveal${revealed ? " in" : ""}`, href: Site.projectHref(keys[i]), style: { "--i": String(k) } }, [
-            el("span", { class: "dr-cat", text: p.cat, "data-path": `projects.${i}.cat` }),
-            el("span", { class: "dr-main" }, [
-              el("strong", { text: p.title, "data-path": `projects.${i}.title` }),
-              el("span", { text: p.blurb, "data-path": `projects.${i}.blurb` }),
-            ]),
-            el("span", { class: "dr-stack", text: stackLine(p.stack) }),
-            el("span", { class: "dr-year", text: p.year, "data-path": `projects.${i}.year` }),
-          ]),
-        ])
-      );
-    });
-  }
-
-  function renderPosts(posts, revealed) {
+  function renderPosts(posts) {
     const root = Site.byId("setlist");
     root.textContent = "";
     const keys = Site.routeKeys(posts, "post");
-    posts.forEach((post, i) => {
-      const minutes = Site.readingMinutes(post.body);
-      root.append(
-        el("li", null, [
-          el("a", { class: `post reveal${revealed ? " in" : ""}`, href: Site.postHref(keys[i]), style: { "--i": String(i) } }, [
-            el("span", { class: "post-num" }, [
-              el("span", { class: "n", text: pad2(i + 1) }),
-              el("span", { class: "eq", "aria-hidden": "true" }, [el("i"), el("i"), el("i")]),
-            ]),
-            el("span", { class: "post-main" }, [
-              el("span", { class: "post-meta" }, [
-                el("span", { text: post.format, "data-path": `posts.${i}.format` }),
-                minutes ? ` · ${minutes} min · ` : " · ",
-                el("time", { datetime: post.date, text: post.date, "data-path": `posts.${i}.date` }),
-              ]),
-              el("strong", { class: "post-title", text: post.title, "data-path": `posts.${i}.title` }),
-              el("span", { class: "post-ex", text: post.excerpt, "data-path": `posts.${i}.excerpt` }),
-            ]),
-            el("span", { class: "post-arrow", "aria-hidden": "true", text: "→" }),
-          ]),
-        ])
-      );
-    });
+    posts.forEach((p, i) =>
+      root.append(el("li", null, [
+        row("a", { href: Site.postHref(keys[i]) }, {
+          title: { text: p.title, path: `posts.${i}.title` },
+          sub: { text: p.excerpt, path: `posts.${i}.excerpt` },
+          side: { text: p.date, path: `posts.${i}.date` },
+        }),
+      ]))
+    );
+  }
+
+  function renderProjects(projects) {
+    const root = Site.byId("projectList");
+    root.textContent = "";
+    const keys = Site.routeKeys(projects, "project");
+    projects.forEach((p, i) =>
+      root.append(el("li", null, [
+        row("a", { href: Site.projectHref(keys[i]) }, {
+          title: { text: p.title, path: `projects.${i}.title` },
+          sub: { text: p.blurb, path: `projects.${i}.blurb` },
+          side: { text: p.year, path: `projects.${i}.year` },
+        }),
+      ]))
+    );
   }
 
   function renderPeople(people) {
-    const root = Site.byId("lineupActs");
-    const stage = { name: Site.byId("stageName"), role: Site.byId("stageRole"), note: Site.byId("stageNote") };
-    // Reads the live content so edits made in the editor show up on hover.
-    const show = (i) => {
-      const p = (Site.store ? Site.store.get() : {}).people?.[i] || people[i];
-      stage.name.textContent = p.name;
-      stage.role.textContent = p.role || "";
-      stage.note.textContent = p.note || "";
-      stage.name.dataset.path = `people.${i}.name`;
-      stage.role.dataset.path = `people.${i}.role`;
-      stage.note.dataset.path = `people.${i}.note`;
-    };
-    [1, 2, 3].forEach((tier) => {
-      const row = people.map((p, i) => ({ p, i })).filter(({ p }) => (Number(p.tier) || 3) === tier);
-      if (!row.length) return;
-      const line = el("p", { class: `tier tier-${tier}` });
-      row.forEach(({ p, i }, j) => {
-        if (j > 0) line.append(el("span", { class: "sep", "aria-hidden": "true", text: "/" }));
-        const act = el("a", { class: "act", href: safeHref(p.href), style: { "--i": String(i) }, text: p.name, "data-path": `people.${i}.name` });
-        act.addEventListener("mouseenter", () => show(i));
-        act.addEventListener("focus", () => show(i));
-        line.append(act);
+    const root = Site.byId("peopleList");
+    root.textContent = "";
+    people.forEach((p, i) => {
+      const line = row("li", null, {
+        title: { text: p.name, path: `people.${i}.name` },
+        sub: { text: p.role, path: `people.${i}.role` },
+        note: { text: p.note, path: `people.${i}.note` },
       });
+      if (hasLink(p.href)) {
+        const name = line.querySelector(".row-title");
+        name.replaceWith(el("a", { class: "row-title", href: safeHref(p.href), text: p.name, "data-path": `people.${i}.name` }));
+      }
       root.append(line);
     });
+  }
+
+  function renderBeliefs(beliefs) {
+    const root = Site.byId("beliefList");
+    root.textContent = "";
+    beliefs.forEach((b, i) =>
+      root.append(el("li", null, [
+        el("p", { class: "b-title", text: b.title, "data-path": `beliefs.${i}.title` }),
+        el("p", { class: "b-body", text: b.body, "data-path": `beliefs.${i}.body` }),
+      ]))
+    );
   }
 
   function renderOutro(c) {
@@ -160,36 +100,31 @@
     email.dataset.path = "contact.email";
     email.href = safeHref(`mailto:${c.contact.email}`);
     const links = Site.byId("contactLinks");
-    (c.contact.links || []).forEach((l, i) =>
-      links.append(
-        el("a", { href: safeHref(l.href) }, [
-          el("span", { text: l.label, "data-path": `contact.links.${i}.label` }),
-          el("span", { "aria-hidden": "true", text: "↗" }),
-        ])
-      )
-    );
+    links.textContent = "";
+    (c.contact.links || []).forEach((l, i) => {
+      if (hasLink(l.href)) links.append(el("a", { href: safeHref(l.href), text: l.label, "data-path": `contact.links.${i}.label` }));
+    });
   }
 
   /** Re-point list links after a title or slug changes (the address comes from them). */
   Site.updateListLinks = function updateListLinks(c) {
     const postKeys = Site.routeKeys(c.posts, "post");
-    document.querySelectorAll("#setlist a.post").forEach((a, i) => postKeys[i] && a.setAttribute("href", Site.postHref(postKeys[i])));
+    document.querySelectorAll("#setlist a.row").forEach((a, i) => postKeys[i] && a.setAttribute("href", Site.postHref(postKeys[i])));
     const projectKeys = Site.routeKeys(c.projects, "project");
-    document.querySelectorAll("#feature a.feature-fig, #feature a.text-link").forEach((a) => projectKeys[0] && a.setAttribute("href", Site.projectHref(projectKeys[0])));
-    document.querySelectorAll("#discoList a.disco-row").forEach((a, k) => projectKeys[k + 1] && a.setAttribute("href", Site.projectHref(projectKeys[k + 1])));
+    document.querySelectorAll("#projectList a.row").forEach((a, i) => projectKeys[i] && a.setAttribute("href", Site.projectHref(projectKeys[i])));
   };
 
-  /** Projects and posts lists. Called again when items are added, removed or reordered. */
-  Site.renderLists = function renderLists(c, revealed) {
-    renderProjects(c.projects || [], revealed);
-    renderPosts(c.posts || [], revealed);
+  /** Every list on the home page. Called again when items are added, removed or reordered. */
+  Site.renderLists = function renderLists(c) {
+    renderPosts(c.posts || []);
+    renderProjects(c.projects || []);
+    renderPeople(c.people || []);
+    renderBeliefs(c.beliefs || []);
   };
 
   Site.render = function render(c) {
     Site.renderTitle(c.name);
-    renderMeta(c.meta);
-    Site.renderLists(c, false);
-    renderPeople(c.people || []);
+    Site.renderLists(c);
     renderOutro(c);
     bindPaths(c);
   };

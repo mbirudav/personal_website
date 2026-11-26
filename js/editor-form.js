@@ -10,17 +10,15 @@
 
   const GROUPS = [
     { title: "Music", keys: ["music"] },
-    { title: "Basics", keys: ["name", "initials", "tagline", "footer"] },
-    { title: "Intro details", keys: ["meta"] },
+    { title: "Basics", keys: ["name", "tagline", "about", "footer"] },
     { title: "Projects", keys: ["projects"] },
     { title: "Blog posts", keys: ["posts"] },
     { title: "People", keys: ["people"] },
-    { title: "Core beliefs", keys: ["beliefs"] },
+    { title: "Beliefs", keys: ["beliefs"] },
     { title: "Contact", keys: ["contact"] },
-    { title: "Section notes", keys: ["notes"] },
     { title: "Labels and buttons", keys: ["ui"] },
   ];
-  const LONG_KEYS = new Set(["tagline", "blurb", "excerpt", "body", "note"]);
+  const LONG_KEYS = new Set(["tagline", "about", "blurb", "excerpt", "body", "note"]);
   const SINGULAR = { projects: "project", posts: "post", people: "person", beliefs: "belief", songs: "song", links: "link", meta: "detail", media: "image or video" };
   const NUMBER_RULES = {
     bpm: { min: 40, max: 220, step: "0.01" },
@@ -32,13 +30,14 @@
     playlist: "Spotify playlist link (Share → Copy link to playlist). Import copies its songs into the list below; the site shuffles them. Import again after you change the playlist.",
     autoplay: "Start the music when a visitor first clicks or presses a key. Browsers block sound before that.",
     url: "Spotify track link. In Spotify: Share → Copy Song Link.",
-    bpm: "Beats per minute. Drives the visuals; Spotify doesn't provide it.",
+    bpm: "Beats per minute. Optional; the page doesn't show it right now.",
     key: "Camelot key, e.g. 8A. Optional.",
-    tier: "1 = headliner (largest type), 2 = main stage, 3 = everyone else.",
-    level: "0 to 1. How high this fader sits when another belief is selected.",
+    tier: "Not used by the current design.",
+    level: "Not used by the current design.",
     src: "Uploaded file (media/…), an https image or video URL, or a YouTube or Vimeo link. The first image or video is the cover on the home page.",
     media: "Upload here or on the project's page (open it while editing).",
     body: "Markdown. Easier to write on the page itself: open it while editing.",
+    about: "The paragraph under your name. Blank lines split paragraphs; on the page, Enter adds a line.",
     slug: "The page address (#/blog/<slug>). Filled in from the title when you first save; change it only if you want a new address.",
     href: "Link: https://… or # for none.",
     stack: "One item per line.",
@@ -97,7 +96,7 @@
 
     function textField(path, value, key, id) {
       const long = LONG_KEYS.has(key) || path.startsWith("notes.");
-      const input = long ? el("textarea", { id, rows: key === "body" ? "8" : "3" }) : el("input", { id, type: "text" });
+      const input = long ? el("textarea", { id, rows: key === "body" ? "8" : key === "about" ? "6" : "3" }) : el("input", { id, type: "text" });
       input.value = value;
       input.addEventListener("input", () => commit(path, input.value));
       return input;

@@ -1,28 +1,9 @@
-/* main.js — boot, scroll reveals, hot-cue nav, play buttons, frame loop. */
+/* main.js — boot, section nav, number-key shortcuts, music controls. */
 (function () {
   "use strict";
   const Site = window.Site;
   const DEFAULT_BPM = 124;
-  const IDLE_BEAT_SCALE = 0.25;
-  const MAX_DT_S = 0.1;
   const ACTIVE_LINE = 0.45;
-
-  function setupReveal() {
-    const items = document.querySelectorAll(".reveal");
-    if (Site.reducedMotion.matches || !("IntersectionObserver" in window)) {
-      items.forEach((n) => n.classList.add("in"));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add("in");
-        io.unobserve(e.target);
-      }),
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-    );
-    items.forEach((n) => io.observe(n));
-  }
 
   function setupCueNav(sections) {
     const cues = Array.from(document.querySelectorAll(".cue"));
@@ -62,7 +43,7 @@
     });
   }
 
-  function setupPlay(engine, deck) {
+  function setupPlay(engine) {
     const buttons = Array.from(document.querySelectorAll("[data-play]"));
     const label = (key) => Site.getIn(Site.store.get(), `ui.${key}`) || (key === "play" ? "Play" : "Pause");
     const sync = (playing) => {
@@ -85,7 +66,7 @@
     buttons.forEach((b) =>
       b.addEventListener("click", () => {
         if (engine.isPlaying()) engine.stop();
-        else if (!engine.start(deck.getTime())) fail("Audio unavailable");
+        else if (!engine.start(0)) fail("music unavailable");
       })
     );
     // The built-in beat pauses with the tab; Spotify songs keep playing in the background.
@@ -94,31 +75,26 @@
     });
   }
 
-  function setupTrackInfo(engine, intro) {
-    const keyEl = Site.byId("keyVal");
+  function setupTrackInfo(engine) {
     const trackEl = Site.byId("trackVal");
-    if (engine.kind !== "spotify") {
-      keyEl.textContent = intro.key || "—";
-      trackEl.textContent = `Now playing: ${intro.title}`;
-      return;
-    }
+    if (engine.kind !== "spotify") return;
     const nextBtn = Site.byId("nextBtn");
     Site.byId("player").hidden = false;
     nextBtn.hidden = false;
     nextBtn.addEventListener("click", () => engine.next());
-    engine.onTrack((song, i, total) => {
-      const position = `track ${i + 1} of ${total} · shuffled`;
-      keyEl.textContent = song.key || "—";
-      if (song.title) {
-        trackEl.textContent = `${[song.title, song.artist].filter(Boolean).join(" — ")} · ${position}`;
-        return;
-      }
-      trackEl.textContent = `Loading title · ${position}`;
+    const show = (text) => {
+      trackEl.textContent = text ? `♪ ${text}` : "";
+      trackEl.title = text || "";
+    };
+    engine.onTrack((song) => {
+      if (song.title) return show([song.title, song.artist].filter(Boolean).join(" — "));
+      show("");
       Site.fetchTrackTitle(song.id).then((title) => {
-        if (engine.current() === song) trackEl.textContent = title ? `${title} · ${position}` : position;
+        if (engine.current() === song) show(title || "");
       });
     });
     engine.onError((err) => {
+      show("");
       trackEl.textContent = `${err.message}.`;
       document.querySelectorAll("[data-play], #nextBtn").forEach((b) => (b.disabled = true));
     });
@@ -128,7 +104,7 @@
    * Music on arrival. Browsers block sound until the visitor interacts, so:
    * try to start right away, and otherwise start on the first click or key press.
    */
-  function setupAutoplay(engine, deck) {
+  function setupAutoplay(engine) {
     if (Site.getIn(Site.store.get(), "music.autoplay") === false) return;
     const SKIP = ".editor, .edit-toggle, [data-play], #nextBtn, .player"; // these have their own handlers
     const SKIP_KEYS = new Set(["Tab", "Escape", "Shift", "Meta", "Control", "Alt"]);
@@ -140,41 +116,11 @@
       if (e.target.closest && e.target.closest(SKIP)) return;
       if (e.type === "keydown" && (SKIP_KEYS.has(e.key) || e.metaKey || e.ctrlKey)) return;
       off();
-      engine.start(deck.getTime());
+      engine.start(0);
     }
     events.forEach((t) => document.addEventListener(t, onGesture, true));
     engine.onChange((playing) => playing && off());
     if (engine.autoplay) engine.autoplay();
-  }
-
-  function watchVisible(el, onChange) {
-    const state = { on: true };
-    new IntersectionObserver((entries) => entries.forEach((e) => {
-      state.on = e.isIntersecting;
-      if (onChange) onChange(state.on);
-    })).observe(el);
-    return state;
-  }
-
-  function startLoop({ deck, mixer, heroVis, mixerVis }) {
-    const body = document.body;
-    let last = performance.now();
-    let lastBeat = -1;
-    function frame(now) {
-      const dt = Math.min(MAX_DT_S, (now - last) / 1000);
-      last = now;
-      const animate = !Site.reducedMotion.matches;
-      const st = deck.update(dt, animate);
-      deck.render(st, heroVis.on, animate);
-      if (mixerVis.on) mixer.update(st.levels, st.playing, now);
-      const beat = animate ? st.levels.lo * (st.playing ? 1 : IDLE_BEAT_SCALE) : 0;
-      if (Math.abs(beat - lastBeat) > 0.01) {
-        body.style.setProperty("--beat", beat.toFixed(3));
-        lastBeat = beat;
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
   }
 
   function createEngine(content) {
@@ -184,7 +130,7 @@
     const engine = songs.length
       ? Site.createSpotifyEngine({ songs, defaultBpm: bpm, mountEl: Site.byId("spotifyMount") })
       : window.Beat.createEngine(bpm);
-    return { engine, intro };
+    return engine;
   }
 
   const CONTENT_URL = "/api/content";
@@ -222,26 +168,14 @@
     Site.contentInfo = { version: loaded.version, source: loaded.source };
     Site.store = Site.createStore(content);
     Site.render(content);
-    const { engine, intro } = createEngine(content);
-    const deck = Site.createDeck({ engine });
-    const mixer = Site.createMixer({
-      beliefs: content.beliefs || [],
-      channelsEl: Site.byId("channels"),
-      viewEl: Site.byId("beliefView"),
-    });
+    const engine = createEngine(content);
     const sections = Array.from(document.querySelectorAll("[data-section]"));
-    Site.createOverview({ canvas: Site.byId("overview"), sections });
-    const heroVis = watchVisible(Site.byId("intro"));
-    const mixerVis = watchVisible(Site.byId("mixer"), (on) => on && mixer.arm());
-
-    setupReveal();
     setupCueNav(sections);
     setupHotkeys();
-    setupPlay(engine, deck);
-    setupTrackInfo(engine, intro);
-    setupAutoplay(engine, deck);
+    setupPlay(engine);
+    setupTrackInfo(engine);
+    setupAutoplay(engine);
     Site.reader.init();
-    startLoop({ deck, mixer, heroVis, mixerVis });
     if (Site.initEditor) Site.initEditor(Site.store);
   }
 

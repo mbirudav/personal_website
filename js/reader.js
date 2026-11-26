@@ -38,8 +38,10 @@
 
   // ------------------------------------------------------------ pieces
 
-  function metaRow(label, value, path) {
-    return el("div", null, [el("dt", { text: label }), el("dd", { text: value, "data-path": path || null })]);
+  /** Gray line under a title: one editable value, then plain extras ("· 4 min read"). */
+  function metaLine(value, path, extras) {
+    const rest = extras.filter(Boolean).map((x) => ` · ${x}`).join("");
+    return el("p", { class: "rd-meta" }, [el("span", { text: value || "", "data-path": path }), rest]);
   }
 
   function backLink(kind) {
@@ -90,15 +92,11 @@
     return [
       el("aside", { class: "rd-rail" }, [
         backLink(kind),
-        el("dl", { class: "rd-meta" }, [
-          metaRow("Format", post.format, `posts.${i}.format`),
-          metaRow("Date", post.date, `posts.${i}.date`),
-          metaRow("Reading time", minutes ? `${minutes} min` : "—"),
-        ]),
         deleteButton(kind, i),
       ]),
       el("div", { class: "rd-main" }, [
         el("h1", { class: "rd-title", text: post.title, "data-path": `posts.${i}.title`, "data-placeholder": "Title" }),
+        metaLine(post.date, `posts.${i}.date`, [minutes ? `${minutes} min read` : ""]),
         el("p", { class: "rd-dek", text: post.excerpt, "data-path": `posts.${i}.excerpt`, "data-placeholder": "One sentence: what the reader gets from this post" }),
         body(`posts.${i}.body`, post.body),
         neighbours(kind, items, i),
@@ -156,11 +154,6 @@
     return [
       el("aside", { class: "rd-rail" }, [
         backLink(kind),
-        el("dl", { class: "rd-meta" }, [
-          metaRow("Catalog", p.cat, `projects.${i}.cat`),
-          metaRow("Year", p.year, `projects.${i}.year`),
-          metaRow("Built with", (p.stack || []).join(" / ") || "—"),
-        ]),
         hasLink
           ? el("a", { class: "text-link", href: Site.safeHref(p.href), target: "_blank", rel: "noopener", text: ui("ui.visit", "Visit the project"), "data-path": "ui.visit" })
           : null,
@@ -168,6 +161,7 @@
       ]),
       el("div", { class: "rd-main" }, [
         el("h1", { class: "rd-title", text: p.title, "data-path": `projects.${i}.title`, "data-placeholder": "Title" }),
+        metaLine(p.year, `projects.${i}.year`, [(p.stack || []).join(", ")]),
         el("p", { class: "rd-dek", text: p.blurb, "data-path": `projects.${i}.blurb`, "data-placeholder": "What it does and who uses it" }),
         isEditing() ? uploadControl(i, media) : null,
         el("div", { class: "rd-gallery" }, media.map((m, j) => mediaFigure(m, i, j, media))),

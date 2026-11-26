@@ -1,13 +1,14 @@
 /*
- * content.js — every word on the site lives here.
- * Edit it from the site: run `python3 server.py`, open http://127.0.0.1:8100, press Edit.
- * Hand edits are fine too. Everything except the music is a placeholder.
+ * content.js — the starter copy of the site's words.
+ * The live site reads the saved version from the database (/api/content) and only
+ * falls back to this file when nothing is saved yet or the database is down.
+ * Edit the live site at <your site>/#/admin.
  */
 window.SITE_CONTENT = {
   "name": "Maruthi Birudavolu",
-  "initials": "YN",
-  "tagline": "One sentence: what you build, who it is for, and what you play when you are not building it.",
-  "footer": "© 20XX Your Name",
+  "initials": "MB",
+  "tagline": "CMU freshman. Into ML, brain-computer interfaces, and audio. I DJ as DJ Mars.",
+  "footer": "© 2026 Maruthi Birudavolu",
   "music": {
     "playlist": "https://open.spotify.com/playlist/2tUcP7F97qay6k3ncHQi9J",
     "autoplay": true,
@@ -479,234 +480,105 @@ window.SITE_CONTENT = {
     }
   ],
   "notes": {
-    "projects": "Selected work, newest first. For each: what it does, what it runs on, and one result you can measure.",
-    "blog": "Essays, build logs, and mix notes. Each entry lists its format and reading time.",
-    "people": "Collaborators, mentors, and friends. Hover or tab to a name to see how you know them.",
-    "beliefs": "Six principles you work by. Select a channel to read the reasoning behind each one."
+    "projects": "",
+    "blog": "",
+    "people": "",
+    "beliefs": ""
   },
   "projects": [
     {
       "slug": "",
-      "cat": "CAT-001",
-      "title": "Project One",
-      "year": "20XX",
-      "blurb": "What it does and who uses it, in one sentence. Then one measurable result: users, speed, accuracy, revenue.",
-      "stack": [
-        "Language",
-        "Framework",
-        "Platform"
-      ],
+      "cat": "",
+      "title": "[TODO: ask Mar: project name]",
+      "year": "",
+      "blurb": "[TODO: what it is, in one line]",
+      "stack": [],
       "href": "#",
       "media": [],
-      "body": "Placeholder write-up. Cover the problem, what you built, how it works, and the result with a number. Add screenshots and screen recordings with **Add images or videos** above while editing; the first one becomes the cover on the home page."
+      "body": "**Why I built it:** [TODO: ask Mar]\n\n**What broke, or what I learned:** [TODO: ask Mar]"
     },
     {
       "slug": "",
-      "cat": "CAT-002",
-      "title": "Project Two",
-      "year": "20XX",
-      "blurb": "What it does and who uses it. One measurable result.",
-      "stack": [
-        "Language",
-        "Framework"
-      ],
+      "cat": "",
+      "title": "[TODO: ask Mar: project name]",
+      "year": "",
+      "blurb": "[TODO: what it is, in one line]",
+      "stack": [],
       "href": "#",
       "media": [],
-      "body": ""
+      "body": "**Why I built it:** [TODO: ask Mar]\n\n**What broke, or what I learned:** [TODO: ask Mar]"
     },
     {
       "slug": "",
-      "cat": "CAT-003",
-      "title": "Project Three",
-      "year": "20XX",
-      "blurb": "What it does and who uses it. One measurable result.",
-      "stack": [
-        "Language"
-      ],
+      "cat": "",
+      "title": "[TODO: ask Mar: project name]",
+      "year": "",
+      "blurb": "[TODO: what it is, in one line]",
+      "stack": [],
       "href": "#",
       "media": [],
-      "body": ""
-    },
-    {
-      "slug": "",
-      "cat": "CAT-004",
-      "title": "Project Four",
-      "year": "20XX",
-      "blurb": "What it does and who uses it. One measurable result.",
-      "stack": [
-        "Language",
-        "Framework"
-      ],
-      "href": "#",
-      "media": [],
-      "body": ""
-    },
-    {
-      "slug": "",
-      "cat": "CAT-005",
-      "title": "Project Five",
-      "year": "20XX",
-      "blurb": "What it does and who uses it. One measurable result.",
-      "stack": [
-        "Language",
-        "Platform"
-      ],
-      "href": "#",
-      "media": [],
-      "body": ""
+      "body": "**Why I built it:** [TODO: ask Mar]\n\n**What broke, or what I learned:** [TODO: ask Mar]"
     }
   ],
   "posts": [
     {
-      "slug": "",
-      "title": "Post title: the specific claim the post makes",
-      "excerpt": "The one-sentence answer a reader gets from it.",
-      "format": "Essay",
-      "date": "20XX-01-01",
-      "body": "This is a placeholder post. It shows what you can write here; replace all of it.\n\n## Headings split a post into parts\n\nWrite in plain paragraphs. Leave an empty line between paragraphs. Use **bold** for the one phrase a skimmer must see, *italics* for titles and emphasis, and `code` for commands like `python3 server.py`. Links look like [this](https://example.com).\n\n- Lists start with a dash\n- One item per line\n\n> Quotes start with a greater-than sign.\n\n## Images and videos\n\nPress **Edit**, open this post, and drop an image or video into the writing box, or use the Image or video button. It uploads to the media folder and appears here with a caption.\n\nA YouTube or Vimeo link on its own line becomes a player."
-    },
-    {
-      "slug": "",
-      "title": "Post title: what you built and the problem it fixed",
-      "excerpt": "The one-sentence answer a reader gets from it.",
-      "format": "Build log",
-      "date": "20XX-01-01",
-      "body": ""
-    },
-    {
-      "slug": "",
-      "title": "Post title: a set you played and what worked",
-      "excerpt": "The one-sentence answer a reader gets from it.",
-      "format": "Mix notes",
-      "date": "20XX-01-01",
-      "body": ""
-    },
-    {
-      "slug": "",
-      "title": "Post title: a short note",
-      "excerpt": "The one-sentence answer a reader gets from it.",
-      "format": "Note",
-      "date": "20XX-01-01",
-      "body": ""
-    },
-    {
-      "slug": "",
-      "title": "Post title: how to do one specific thing",
-      "excerpt": "The one-sentence answer a reader gets from it.",
-      "format": "Tutorial",
-      "date": "20XX-01-01",
-      "body": ""
+      "slug": "the-irony-of-holidays",
+      "title": "The irony of holidays",
+      "excerpt": "",
+      "format": "Reflective story",
+      "date": "Nov 11, 2026",
+      "body": "## Today is Halloween, Thanksgiving, Christmas, and New Year's Day all at once.\n\n \"Hi is this Arya's uber?\"\n\n\"Why yes it is, come on in!\"\n\nAs Arya and I stepped in the uber, we instantly stepped into a new world: the Tesla of a mom of 3 children decorated all over with bright orange halloween decorations and lights. Even though  halloween was almost two weeks ago now, the car had not lost its spooky spirit. After the usual introductory back and forth you have with the more fun and welcoming uber drivers, the inciting event of this story occurred as Arya asked the driver a seemingly simple question:\n\n\"What's your favorite holiday?\"\n\nTo most, this is just another one of the quintessential icebreaker questions you're asked on the first day of school. Instead of just giving us a dull answer, the driver stopped and thought for a while.\n\n\"Well every holiday has it's pro's, it's so hard to choose just one\".\n\n\"I mean halloween is great because you can be whoever you want. Thanksgiving is a day where we can all be grateful for everything. Christmas is when we make time to celebrate, give gifts to each other, and appreciate the people closest to us. And of course, how could we forget New Years, the day that marks the beginning of a new saga in our lives. Gee, choosing just one holiday would be really hard\". \n\nUpon first glance, this just seems like a normal answer to a normal question, and for all intensive purposes, it is just that. But to me, her answer didn't really make sense.\n\n *Why do we wait till halloween to become whoever we want to be? Why do we wait till thanksgiving to start appreciating everyone and everything around us? Why do we wait till Christmas to start loving people again? And worst of all, why do we wait till January 1st to decide that our presence in the gym is needed again?*\n\nObviously, there's nothing inherently wrong with holidays. They bring a lot of fun to the stressful lives of us adults, and the food is great. At the same time, it's sad to me that most people, myself included, wait till the holiday season to implement the lessons these holidays teach us. I ask, why wait?\n\n*Today is Halloween, the day where I can be anyone I want.*\n\n*Today is Thanksgiving, meaning that I show my friend, the trees around me, and everyone I talk to how thankful I am for their presence in my lives.*\n\n*Today is Christmas, and I will gift everyone around me with my presence.*\n\n*Today is a New Year, another day to rebirth myself.*\n\nEveryday is a holiday.\n\nAnd then the uber returned back to Donner Dungeon. "
     }
   ],
   "people": [
     {
-      "name": "Person One",
-      "role": "Role, organization",
-      "note": "How you met and what you made together.",
-      "href": "#",
-      "tier": 1
-    },
-    {
-      "name": "Person Two",
-      "role": "Role, organization",
-      "note": "How you met and what you made together.",
-      "href": "#",
-      "tier": 1
-    },
-    {
-      "name": "Person Three",
-      "role": "Role, organization",
-      "note": "How you met and what you made together.",
-      "href": "#",
-      "tier": 2
-    },
-    {
-      "name": "Person Four",
-      "role": "Role, organization",
-      "note": "How you met and what you made together.",
-      "href": "#",
-      "tier": 2
-    },
-    {
-      "name": "Person Five",
-      "role": "Role, organization",
-      "note": "How you met and what you made together.",
-      "href": "#",
-      "tier": 2
-    },
-    {
-      "name": "Person Six",
-      "role": "Role, organization",
-      "note": "How you met and what you made together.",
+      "name": "[TODO: ask Mar: name]",
+      "role": "[TODO: how you know them]",
+      "note": "",
       "href": "#",
       "tier": 3
     },
     {
-      "name": "Person Seven",
-      "role": "Role, organization",
-      "note": "How you met and what you made together.",
+      "name": "[TODO: ask Mar: name]",
+      "role": "[TODO: how you know them]",
+      "note": "",
       "href": "#",
       "tier": 3
     },
     {
-      "name": "Person Eight",
-      "role": "Role, organization",
-      "note": "How you met and what you made together.",
-      "href": "#",
-      "tier": 3
-    },
-    {
-      "name": "Person Nine",
-      "role": "Role, organization",
-      "note": "How you met and what you made together.",
+      "name": "[TODO: ask Mar: name]",
+      "role": "[TODO: how you know them]",
+      "note": "",
       "href": "#",
       "tier": 3
     }
   ],
   "beliefs": [
     {
-      "label": "Belief 1",
-      "title": "State the belief as one plain sentence",
-      "body": "Then the reason: the specific moment or result that convinced you, and what you do differently because of it.",
-      "level": 0.92
-    },
-    {
-      "label": "Belief 2",
-      "title": "State the belief as one plain sentence",
-      "body": "Then the reason: the specific moment or result that convinced you, and what you do differently because of it.",
+      "label": "",
+      "title": "[TODO: ask Mar: one belief, in one plain sentence]",
+      "body": "[TODO: the moment that convinced you]",
       "level": 0.8
     },
     {
-      "label": "Belief 3",
-      "title": "State the belief as one plain sentence",
-      "body": "Then the reason: the specific moment or result that convinced you, and what you do differently because of it.",
-      "level": 0.7
+      "label": "",
+      "title": "[TODO: ask Mar: one belief, in one plain sentence]",
+      "body": "[TODO: the moment that convinced you]",
+      "level": 0.8
     },
     {
-      "label": "Belief 4",
-      "title": "State the belief as one plain sentence",
-      "body": "Then the reason: the specific moment or result that convinced you, and what you do differently because of it.",
-      "level": 0.86
-    },
-    {
-      "label": "Belief 5",
-      "title": "State the belief as one plain sentence",
-      "body": "Then the reason: the specific moment or result that convinced you, and what you do differently because of it.",
-      "level": 0.62
-    },
-    {
-      "label": "Belief 6",
-      "title": "State the belief as one plain sentence",
-      "body": "Then the reason: the specific moment or result that convinced you, and what you do differently because of it.",
-      "level": 0.75
+      "label": "",
+      "title": "[TODO: ask Mar: one belief, in one plain sentence]",
+      "body": "[TODO: the moment that convinced you]",
+      "level": 0.8
     }
   ],
   "contact": {
-    "email": "you@example.com",
+    "email": "mbirudav@andrew.cmu.edu",
     "links": [
       {
         "label": "GitHub",
-        "href": "#"
+        "href": "https://github.com/mbirudav"
       },
       {
         "label": "SoundCloud",
@@ -724,21 +596,22 @@ window.SITE_CONTENT = {
   },
   "ui": {
     "kicker": "Side A · Track 01",
-    "play": "Play the set",
-    "pause": "Pause",
-    "next": "Next track",
+    "play": "play",
+    "pause": "pause",
+    "next": "skip",
     "seeWork": "See the work",
     "sections": {
+      "blog": "Writing",
       "projects": "Projects",
-      "blog": "Blog",
       "people": "People",
-      "beliefs": "Core beliefs"
+      "beliefs": "Beliefs"
     },
     "lineupHint": "Select a name",
     "outroKicker": "Outro · Contact",
     "backToTop": "Back to cue A ↑",
-    "allPosts": "All posts",
-    "allProjects": "All projects",
-    "visit": "Visit the project"
-  }
+    "allPosts": "all writing",
+    "allProjects": "all projects",
+    "visit": "see it"
+  },
+  "about": "I'm Mar. I'm a freshman at Carnegie Mellon studying Statistics and Machine Learning, plus AI. [TODO: ask Mar: is AI a second major, a minor, or something else?]\n\nI DJ as DJ Mars, mostly desi parties. That's also how I got into audio tech. A lot of what I build starts with a problem I hit while DJing.\n\nOutside music it's brain-computer interfaces and startups. [TODO: ask Mar: what hooks you about BCI, in one line]\n\n[TODO: ask Mar: one opinion you hold that most people around you don't, or the thing you're obsessed with this month]"
 };
