@@ -27,8 +27,8 @@
   --t-h2: 30px;
 
   --measure: 760px;        /* width of the text column */
-  --record: 300px;         /* the turntable beside the intro */
-  --record-gap: 80px;
+  --record: clamp(180px, 24vw, 320px); /* the turntable, right edge of the page */
+  --record-gap: 48px;
   --gutter: 20px;
   --col-gap: var(--s3);
   --topbar-h: 0px;         /* the top bar scrolls with the page */
@@ -76,17 +76,31 @@ img { display: block; max-width: 100%; }
 /* =========================================================
    Home: name, one line, a short intro, then plain lists
    ========================================================= */
-main { max-width: calc(var(--measure) + var(--record-gap) + var(--record) + 2 * var(--gutter)); padding: 0 var(--gutter); }
+main { padding: 0 var(--gutter); }
 .section, .reader { max-width: var(--measure); }
 .intro {
-  display: grid; grid-template-columns: minmax(0, var(--measure)) var(--record);
+  display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
   column-gap: var(--record-gap); align-items: start;
-  padding: var(--s10) 0 var(--s4);
+  padding: var(--s10) 0 0;
+}
+.intro-text { grid-column: 1; grid-row: 1; }
+
+/* DJ-style waveform strip, edge to edge under the intro. */
+.wave {
+  grid-column: 1 / -1; position: relative;
+  height: 96px; margin: var(--s8) calc(-1 * var(--gutter)) 0;
+  border-top: 1px solid #1c1c1c; border-bottom: 1px solid #1c1c1c;
+}
+.wave canvas { display: block; width: 100%; height: 100%; }
+.wave-label {
+  position: absolute; top: 6px; left: calc(50% + 8px);
+  font: 600 12px / 1 var(--sans); color: #2f6bff; letter-spacing: 0.02em;
 }
 
 /* The record: black vinyl, plain paper label, one white cue mark. */
 .jog {
-  position: relative; width: 100%; aspect-ratio: 1; margin-top: var(--s1);
+  grid-column: 2; grid-row: 1; justify-self: end;
+  position: relative; width: var(--record); aspect-ratio: 1; margin: var(--s1) 12px 0 0;
   border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
   container-type: inline-size; /* label text scales with the record */
 }
@@ -153,6 +167,7 @@ a.row:hover .row-title, .row a:hover { text-decoration: underline; text-underlin
 .contact { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); padding-top: var(--s3); border-top: 1px solid var(--rule); }
 .contact a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: var(--rule); }
 .contact a:hover { text-decoration-color: currentColor; }
+.contact .no-link { color: var(--muted); }
 #contactLinks { display: contents; }
 .fine { margin-top: var(--s3) !important; font-size: 15px; color: var(--muted); }
 .fine:empty { display: none; }
@@ -252,10 +267,12 @@ body.has-panel .edit-toggle { right: calc(min(440px, 100vw) + var(--s2)); }
 /* =========================================================
    Small screens
    ========================================================= */
-/* No room beside the text: the record goes under the intro. */
-@media (max-width: 1240px) {
-  .intro { grid-template-columns: minmax(0, var(--measure)); }
-  .jog { width: min(240px, 60vw); margin-top: var(--s6); margin-left: 12px; }
+/* Phones: the record sits at the top right, above the intro text. */
+@media (max-width: 600px) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
+  .jog { grid-column: 1; grid-row: 1; --record: min(200px, 52vw); margin: 0 12px var(--s4) 0; }
+  .intro-text { grid-row: 2; }
+  .wave { height: 72px; margin-top: var(--s6); }
 }
 @media (max-width: 600px) {
   .topbar { flex-wrap: wrap; row-gap: var(--s1); }

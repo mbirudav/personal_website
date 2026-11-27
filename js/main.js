@@ -175,6 +175,7 @@
     setupPlay(engine);
     setupTrackInfo(engine);
     Site.createTurntable({ engine });
+    Site.createWaveform({ engine });
     setupAutoplay(engine);
     Site.reader.init();
     if (Site.initEditor) Site.initEditor(Site.store);

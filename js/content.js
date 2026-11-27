@@ -185,20 +185,24 @@ window.SITE_CONTENT = {
     "email": "mbirudav@andrew.cmu.edu",
     "links": [
       {
-        "label": "GitHub",
-        "href": "https://github.com/mbirudav"
+        "label": "Instagram",
+        "href": "#"
       },
       {
-        "label": "SoundCloud",
-        "href": "#"
+        "label": "Spotify",
+        "href": "https://open.spotify.com/playlist/3DxHYsaN34SOV8O5WT1REj"
       },
       {
         "label": "LinkedIn",
         "href": "#"
       },
       {
-        "label": "Instagram",
+        "label": "X",
         "href": "#"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/mbirudav"
       }
     ]
   },

@@ -40,7 +40,7 @@
     about: "The paragraph under your name. Blank lines split paragraphs; on the page, Enter adds a line.",
     initials: "The letters on the record's label.",
     slug: "The page address (#/blog/<slug>). Filled in from the title when you first save; change it only if you want a new address.",
-    href: "Link: https://… or # for none.",
+    href: "Link: https://… or # for none. A contact link with # still shows its name, without a link.",
     stack: "One item per line.",
     intro: "Plays the built-in beat when the song list is empty.",
   };

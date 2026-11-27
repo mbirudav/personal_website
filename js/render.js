@@ -101,8 +101,12 @@
     email.href = safeHref(`mailto:${c.contact.email}`);
     const links = Site.byId("contactLinks");
     links.textContent = "";
+    // Every link gets a spot; one without an address yet shows as plain gray text.
     (c.contact.links || []).forEach((l, i) => {
-      if (hasLink(l.href)) links.append(el("a", { href: safeHref(l.href), text: l.label, "data-path": `contact.links.${i}.label` }));
+      const attrs = { text: l.label, "data-path": `contact.links.${i}.label` };
+      links.append(hasLink(l.href)
+        ? el("a", { ...attrs, href: safeHref(l.href), target: "_blank", rel: "noopener" })
+        : el("span", { ...attrs, class: "no-link", title: "Link coming soon" }));
     });
   }
 
