@@ -76,7 +76,7 @@ img { display: block; max-width: 100%; }
 /* =========================================================
    Home: name, one line, a short intro, then plain lists
    ========================================================= */
-main { padding: 0 var(--gutter); }
+main { padding: 0 var(--gutter); overflow-x: clip; /* the spinning record's square box would add sideways scroll */ }
 .section, .reader { max-width: var(--measure); }
 .intro {
   display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
@@ -150,11 +150,14 @@ a.row:hover .row-title, .row a:hover { text-decoration: underline; text-underlin
 .row-note { display: block; font-size: 17px; color: var(--muted); }
 .row-sub:empty, .row-note:empty, .row-date:empty { display: none; }
 
-.beliefs { margin: 0; padding-left: 1.4em; }
-.beliefs li { padding: 6px 0 var(--s1); }
-.b-title { margin: 0; }
-.b-body { margin: 2px 0 0; font-size: 17px; line-height: 27px; color: var(--muted); }
-.b-body:empty { display: none; }
+.sec-note { margin: 0 0 var(--s1); font-size: 17px; color: var(--muted); }
+.sec-note a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+/* Music: each song is a button that looks like the other rows. */
+button.row { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+button.row:hover .row-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+button.row:focus-visible { outline: 1px solid var(--ink-2); outline-offset: 2px; }
+.songs .is-current .row-title::before { content: "\266A  "; }
+.songs .is-current .row-date { color: var(--accent); }
 
 /* =========================================================
    Footer: contact, the Spotify player, fine print

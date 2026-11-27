@@ -201,6 +201,17 @@
         if (ctrl) ctrl.play();
       },
       next,
+      /** Jump to one song by track id and play it. The shuffle carries on from there. */
+      playSong(id) {
+        const index = songs.findIndex((s) => s.id === id);
+        if (index < 0 || !ctrl) return false;
+        order = [index, ...shuffledOrder(songs.length, index).filter((i) => i !== index)];
+        cursor = 0;
+        wantPlay = true;
+        loadCurrent();
+        setPlaying(true);
+        return true;
+      },
       isPlaying: () => playing,
       trackTime: () => (playing ? Math.min(dur || Infinity, pos + (performance.now() - stamp)) / 1000 : null),
       heldTime: () => (hasPlayed ? pos / 1000 : null),

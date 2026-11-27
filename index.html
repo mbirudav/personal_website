@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Maruthi Birudavolu</title>
-  <meta name="description" content="Maruthi Birudavolu: writing, projects, people, and what I believe.">
+  <meta name="description" content="Maruthi Birudavolu: writing, projects, people, reading, and music.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='24' font-family='Times New Roman,serif' font-size='24' font-weight='700' text-anchor='middle' fill='%23fff'%3Em%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
@@ -19,7 +19,8 @@
       <a class="cue" href="#blog" data-cue="2">writing</a>
       <a class="cue" href="#projects" data-cue="3">projects</a>
       <a class="cue" href="#people" data-cue="4">people</a>
-      <a class="cue" href="#beliefs" data-cue="5">beliefs</a>
+      <a class="cue" href="#reading" data-cue="5">reading</a>
+      <a class="cue" href="#music" data-cue="6">music</a>
     </nav>
     <span class="now-track" id="trackVal" aria-live="polite"></span>
     <button class="play-mini" type="button" data-play aria-pressed="false" aria-label="Play the music"><span class="txt" data-path="ui.play">play</span></button>
@@ -63,9 +64,15 @@
       <ul class="rows" id="peopleList"></ul>
     </section>
 
-    <section id="beliefs" class="section" data-section>
-      <div class="sec-head"><h2 class="sec-title" data-path="ui.sections.beliefs">Beliefs</h2></div>
-      <ol class="beliefs" id="beliefList"></ol>
+    <section id="reading" class="section" data-section>
+      <div class="sec-head"><h2 class="sec-title" data-path="ui.sections.reading">Reading</h2></div>
+      <ul class="rows" id="readingList"></ul>
+    </section>
+
+    <section id="music" class="section" data-section>
+      <div class="sec-head"><h2 class="sec-title" data-path="ui.sections.music">Music</h2></div>
+      <p class="sec-note"><span data-path="ui.musicHint">The songs that play on this site. Click one to play it.</span> <a id="playlistLink" target="_blank" rel="noopener" hidden><span data-path="ui.fullPlaylist">Full playlist on Spotify</span></a></p>
+      <ol class="rows songs" id="songList"></ol>
     </section>
 
     <!-- One post or project, at #/blog/<slug> or #/projects/<slug> -->

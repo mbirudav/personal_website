@@ -111,7 +111,7 @@ body.is-editing [data-placeholder]:empty::before { content: attr(data-placeholde
 }
 /* While editing, show empty fields so they can be filled in. */
 body.is-editing .row-sub:empty, body.is-editing .row-note:empty, body.is-editing .row-date:empty,
-body.is-editing .b-body:empty, body.is-editing .about:empty, body.is-editing .tagline:empty, body.is-editing .fine:empty { display: revert; min-width: 4ch; }
+body.is-editing .about:empty, body.is-editing .tagline:empty, body.is-editing .fine:empty { display: revert; min-width: 4ch; }
 
 /* =========================================================
    Sign-in box (#/admin) and sign-out link

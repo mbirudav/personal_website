@@ -9,7 +9,7 @@ const MAX_LONG_STRING_CHARS = 200_000; // blog post and project write-ups ("body
 const TOP_LEVEL = {
   name: "string", initials: "string", tagline: "string", footer: "string",
   music: "object", meta: "array", notes: "object", projects: "array", posts: "array",
-  people: "array", beliefs: "array", contact: "object", ui: "object",
+  people: "array", reading: "array", contact: "object", ui: "object",
 };
 
 const bad = (message) => new HttpError(422, message);

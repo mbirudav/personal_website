@@ -90,8 +90,7 @@ window.SITE_CONTENT = {
   "notes": {
     "projects": "",
     "blog": "",
-    "people": "",
-    "beliefs": ""
+    "people": ""
   },
   "projects": [
     {
@@ -161,26 +160,6 @@ window.SITE_CONTENT = {
       "tier": 3
     }
   ],
-  "beliefs": [
-    {
-      "label": "",
-      "title": "[TODO: ask Mar: one belief, in one plain sentence]",
-      "body": "[TODO: the moment that convinced you]",
-      "level": 0.8
-    },
-    {
-      "label": "",
-      "title": "[TODO: ask Mar: one belief, in one plain sentence]",
-      "body": "[TODO: the moment that convinced you]",
-      "level": 0.8
-    },
-    {
-      "label": "",
-      "title": "[TODO: ask Mar: one belief, in one plain sentence]",
-      "body": "[TODO: the moment that convinced you]",
-      "level": 0.8
-    }
-  ],
   "contact": {
     "email": "mbirudav@andrew.cmu.edu",
     "links": [
@@ -216,14 +195,38 @@ window.SITE_CONTENT = {
       "blog": "Writing",
       "projects": "Projects",
       "people": "People",
-      "beliefs": "Beliefs"
+      "reading": "Reading",
+      "music": "Music"
     },
     "lineupHint": "Select a name",
     "outroKicker": "Outro · Contact",
     "backToTop": "Back to cue A ↑",
     "allPosts": "all writing",
     "allProjects": "all projects",
-    "visit": "see it"
+    "visit": "see it",
+    "musicHint": "The songs that play on this site. Click one to play it.",
+    "fullPlaylist": "Full playlist on Spotify",
+    "nowPlaying": "playing"
   },
-  "about": "I'm Mar. I'm a freshman at Carnegie Mellon studying Statistics and Machine Learning, plus AI. [TODO: ask Mar: is AI a second major, a minor, or something else?]\n\nI DJ as DJ Mars, mostly desi parties. That's also how I got into audio tech. A lot of what I build starts with a problem I hit while DJing.\n\nOutside music it's brain-computer interfaces and startups. [TODO: ask Mar: what hooks you about BCI, in one line]\n\n[TODO: ask Mar: one opinion you hold that most people around you don't, or the thing you're obsessed with this month]"
+  "about": "I'm Mar. I'm a freshman at Carnegie Mellon studying Statistics and Machine Learning, plus AI. [TODO: ask Mar: is AI a second major, a minor, or something else?]\n\nI DJ as DJ Mars, mostly desi parties. That's also how I got into audio tech. A lot of what I build starts with a problem I hit while DJing.\n\nOutside music it's brain-computer interfaces and startups. [TODO: ask Mar: what hooks you about BCI, in one line]\n\n[TODO: ask Mar: one opinion you hold that most people around you don't, or the thing you're obsessed with this month]",
+  "reading": [
+    {
+      "title": "[TODO: ask Mar: a book or essay you're reading or loved]",
+      "author": "[TODO: author]",
+      "note": "[TODO: one line on why]",
+      "href": "#"
+    },
+    {
+      "title": "[TODO: ask Mar: a book or essay you're reading or loved]",
+      "author": "[TODO: author]",
+      "note": "[TODO: one line on why]",
+      "href": "#"
+    },
+    {
+      "title": "[TODO: ask Mar: a book or essay you're reading or loved]",
+      "author": "[TODO: author]",
+      "note": "[TODO: one line on why]",
+      "href": "#"
+    }
+  ]
 };

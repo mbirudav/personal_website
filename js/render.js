@@ -66,32 +66,56 @@
     );
   }
 
+  /** Turn a row's title into a link when the item has an address. */
+  function linkTitle(line, href, path) {
+    if (!hasLink(href)) return line;
+    const name = line.querySelector(".row-title");
+    name.replaceWith(el("a", { class: "row-title", href: safeHref(href), target: "_blank", rel: "noopener", text: name.textContent, "data-path": path }));
+    return line;
+  }
+
   function renderPeople(people) {
     const root = Site.byId("peopleList");
     root.textContent = "";
-    people.forEach((p, i) => {
-      const line = row("li", null, {
-        title: { text: p.name, path: `people.${i}.name` },
-        sub: { text: p.role, path: `people.${i}.role` },
-        note: { text: p.note, path: `people.${i}.note` },
-      });
-      if (hasLink(p.href)) {
-        const name = line.querySelector(".row-title");
-        name.replaceWith(el("a", { class: "row-title", href: safeHref(p.href), text: p.name, "data-path": `people.${i}.name` }));
-      }
-      root.append(line);
-    });
+    people.forEach((p, i) => root.append(linkTitle(row("li", null, {
+      title: { text: p.name, path: `people.${i}.name` },
+      sub: { text: p.role, path: `people.${i}.role` },
+      note: { text: p.note, path: `people.${i}.note` },
+    }), p.href, `people.${i}.name`)));
   }
 
-  function renderBeliefs(beliefs) {
-    const root = Site.byId("beliefList");
+  function renderReading(books) {
+    const root = Site.byId("readingList");
     root.textContent = "";
-    beliefs.forEach((b, i) =>
-      root.append(el("li", null, [
-        el("p", { class: "b-title", text: b.title, "data-path": `beliefs.${i}.title` }),
-        el("p", { class: "b-body", text: b.body, "data-path": `beliefs.${i}.body` }),
-      ]))
-    );
+    books.forEach((b, i) => root.append(linkTitle(row("li", null, {
+      title: { text: b.title, path: `reading.${i}.title` },
+      sub: { text: b.author, path: `reading.${i}.author` },
+      note: { text: b.note, path: `reading.${i}.note` },
+    }), b.href, `reading.${i}.title`)));
+  }
+
+  /**
+   * The site's songs. Each row is a button with data-song=<track id>; main.js
+   * plays that song on click and marks the one playing. Titles and artists are
+   * edited in the Music part of the editor panel, so these rows carry no data-path
+ * (el() skips the undefined paths).
+   */
+  function renderMusic(music) {
+    const root = Site.byId("songList");
+    root.textContent = "";
+    Site.parseSongs(music.songs).forEach((s) => {
+      const line = row("button", { type: "button", "data-song": s.id }, {
+        title: { text: s.title || "Untitled" },
+        sub: { text: s.artist || "" },
+        side: { text: "" },
+      });
+      root.append(el("li", null, [line]));
+      if (!s.title) Site.fetchTrackInfo(s.id).then((info) => { if (info.title) line.querySelector(".row-title").textContent = info.title; });
+    });
+    const link = Site.byId("playlistLink");
+    const playlist = String(music.playlist || "").trim();
+    link.hidden = !hasLink(playlist);
+    if (!link.hidden) link.href = safeHref(playlist);
   }
 
   function renderOutro(c) {
@@ -123,7 +147,9 @@
     renderPosts(c.posts || []);
     renderProjects(c.projects || []);
     renderPeople(c.people || []);
-    renderBeliefs(c.beliefs || []);
+    renderReading(c.reading || []);
+    renderMusic(c.music || {});
+    window.dispatchEvent(new Event("site:lists"));
   };
 
   Site.render = function render(c) {

@@ -14,12 +14,12 @@
     { title: "Projects", keys: ["projects"] },
     { title: "Blog posts", keys: ["posts"] },
     { title: "People", keys: ["people"] },
-    { title: "Beliefs", keys: ["beliefs"] },
+    { title: "Reading", keys: ["reading"] },
     { title: "Contact", keys: ["contact"] },
     { title: "Labels and buttons", keys: ["ui"] },
   ];
   const LONG_KEYS = new Set(["tagline", "about", "blurb", "excerpt", "body", "note"]);
-  const SINGULAR = { projects: "project", posts: "post", people: "person", beliefs: "belief", songs: "song", links: "link", meta: "detail", media: "image or video" };
+  const SINGULAR = { projects: "project", posts: "post", people: "person", reading: "book", songs: "song", links: "link", meta: "detail", media: "image or video" };
   const NUMBER_RULES = {
     bpm: { min: 40, max: 220, step: "0.01" },
     level: { min: 0, max: 1, step: "0.01" },
@@ -42,6 +42,7 @@
     slug: "The page address (#/blog/<slug>). Filled in from the title when you first save; change it only if you want a new address.",
     href: "Link: https://… or # for none. A contact link with # still shows its name, without a link.",
     stack: "One item per line.",
+    author: "Who wrote it.",
     intro: "Plays the built-in beat when the song list is empty.",
   };
   const TEMPLATES = {
@@ -52,7 +53,7 @@
     projects: () => ({ slug: "", cat: "CAT-00X", title: "New project", year: "", blurb: "", stack: [], href: "#", media: [], body: "" }),
     posts: () => ({ slug: "", title: "Untitled post", excerpt: "", format: "Essay", date: new Date().toISOString().slice(0, 10), body: "" }),
     people: () => ({ name: "", role: "", note: "", href: "#", tier: 3 }),
-    beliefs: () => ({ label: "", title: "", body: "", level: 0.8 }),
+    reading: () => ({ title: "", author: "", note: "", href: "#" }),
   };
 
   const lastKey = (path) => path.split(".").pop();

@@ -106,7 +106,7 @@
    */
   function setupAutoplay(engine) {
     if (Site.getIn(Site.store.get(), "music.autoplay") === false) return;
-    const SKIP = ".editor, .edit-toggle, [data-play], #nextBtn, .player, .jog"; // these have their own handlers
+    const SKIP = ".editor, .edit-toggle, [data-play], #nextBtn, .player, .jog, [data-song]"; // these have their own handlers
     const SKIP_KEYS = new Set(["Tab", "Escape", "Shift", "Meta", "Control", "Alt"]);
     const events = ["click", "keydown"];
     const off = () => events.forEach((t) => document.removeEventListener(t, onGesture, true));
@@ -121,6 +121,40 @@
     events.forEach((t) => document.addEventListener(t, onGesture, true));
     engine.onChange((playing) => playing && off());
     if (engine.autoplay) engine.autoplay();
+  }
+
+  /**
+   * The Music section's rows: click one to play it, and the one playing is marked.
+   * Only the Spotify engine has songs; with the built-in beat the section says so.
+   */
+  function setupSongList(engine) {
+    const list = Site.byId("songList");
+    if (!list) return;
+    if (engine.kind !== "spotify") {
+      Site.byId("music").hidden = true;
+      return;
+    }
+    const playingLabel = () => Site.getIn(Site.store.get(), "ui.nowPlaying") || "playing";
+    const mark = () => {
+      const song = engine.current();
+      list.querySelectorAll("[data-song]").forEach((b) => {
+        const isCurrent = Boolean(song) && b.dataset.song === song.id && engine.isPlaying();
+        b.classList.toggle("is-current", isCurrent);
+        b.setAttribute("aria-pressed", String(isCurrent));
+        b.querySelector(".row-date").textContent = isCurrent ? playingLabel() : "";
+      });
+    };
+    list.addEventListener("click", (e) => {
+      const button = e.target.closest("[data-song]");
+      if (!button || document.body.classList.contains("is-editing")) return;
+      const song = engine.current();
+      if (song && song.id === button.dataset.song) return void (engine.isPlaying() ? engine.stop() : engine.start());
+      if (!engine.playSong(button.dataset.song)) engine.start();
+    });
+    engine.onTrack(mark);
+    engine.onChange(mark);
+    window.addEventListener("site:lists", mark); // the editor re-rendered the rows
+    mark();
   }
 
   function createEngine(content) {
@@ -174,6 +208,7 @@
     setupHotkeys();
     setupPlay(engine);
     setupTrackInfo(engine);
+    setupSongList(engine);
     Site.createTurntable({ engine });
     Site.createWaveform({ engine });
     setupAutoplay(engine);
