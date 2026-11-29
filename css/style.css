@@ -166,7 +166,6 @@ main { order: 2; }
 .outro { order: 4; }
 
 .board-head { margin-bottom: var(--s2); }
-.board-hint { margin: 4px 0 0; font-size: 15px; line-height: 22px; color: var(--muted); }
 .board {
   --frame: #262626;
   position: relative; height: min(75vh, 640px);
@@ -221,7 +220,6 @@ body.is-editing .board-ink { cursor: pointer; }
   }
   body.is-editing .board-head { pointer-events: auto; } /* the owner edits its words in place */
   .board-head .sec-title { color: rgba(244, 241, 232, 0.75); }
-  .board-hint { color: rgba(244, 241, 232, 0.5); }
   .intro { padding-top: var(--s10); }
 }
 /* A narrow board: no room beside the record, so the heading moves down onto the ledge. */
