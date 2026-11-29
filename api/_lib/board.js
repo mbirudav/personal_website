@@ -7,8 +7,10 @@
  *   board:ipday:<date>:<addr> -> saves from one address today (rate limit)
  *   board:day:<date>          -> saves from everyone today (rate limit)
  *
- * Coordinates are board units, 0..SIZE across and down (the board is square),
- * so a drawing looks the same at any screen size.
+ * Points are stored as fractions of the board, 0..SIZE across and 0..SIZE down,
+ * with `a`, the board's width ÷ height where it was drawn. Boards differ in shape
+ * from screen to screen; with `a` the page can redraw each drawing in the same
+ * shape, at the same relative spot (see placeDrawing in js/board.js).
  */
 import { randomBytes } from "node:crypto";
 import { HttpError } from "./http.js";
@@ -20,6 +22,8 @@ export const BOARD = Object.freeze({
   MAX_STROKES: 200,
   MAX_POINTS: 2000,   // per drawing, all strokes together (about 15 KB)
   MIN_POINTS: 2,
+  MIN_ASPECT: 0.2,    // board width ÷ height: a tall phone strip …
+  MAX_ASPECT: 5,      // … to a very wide board
   KEEP: 60,           // drawings on the board; keeps the whole board under about 1 MB
   PER_IP_PER_HOUR: 8,
   PER_IP_PER_DAY: 12,
@@ -33,8 +37,21 @@ const TWO_DAYS_S = 2 * 24 * HOUR_S;
 const bad = (message) => new HttpError(422, message);
 const isCoord = (n) => Number.isInteger(n) && n >= 0 && n <= BOARD.SIZE;
 
-/** A clean copy of the strokes in `body`, or a 422 saying what's wrong. Unknown fields are dropped. */
-export function cleanStrokes(body) {
+/** The board's shape (width ÷ height) a drawing was made on; 1 (square) when not given. */
+function cleanAspect(a) {
+  if (a === undefined) return 1;
+  if (typeof a !== "number" || !Number.isFinite(a) || a < BOARD.MIN_ASPECT || a > BOARD.MAX_ASPECT) {
+    throw bad("The board size didn't come through. Reload the page and try again.");
+  }
+  return Math.round(a * 1000) / 1000;
+}
+
+/** A clean copy of the drawing in `body` ({a, strokes}), or a 422 saying what's wrong. Unknown fields are dropped. */
+export function cleanDrawing(body) {
+  return { a: cleanAspect(body && body.a), strokes: cleanStrokes(body) };
+}
+
+function cleanStrokes(body) {
   const strokes = body && body.strokes;
   if (!Array.isArray(strokes) || strokes.length === 0) throw bad("Draw something first.");
   if (strokes.length > BOARD.MAX_STROKES) throw bad(`That's more than ${BOARD.MAX_STROKES} lines. Undo a few.`);
@@ -93,8 +110,8 @@ export async function countSave(ip, now = new Date()) {
   }
 }
 
-export async function addDrawing(strokes, now = new Date()) {
-  const drawing = { id: randomBytes(8).toString("base64url"), at: now.toISOString(), strokes };
+export async function addDrawing({ a, strokes }, now = new Date()) {
+  const drawing = { id: randomBytes(8).toString("base64url"), at: now.toISOString(), a, strokes };
   const db = database();
   await db.lpush(LIST_KEY, JSON.stringify(drawing));
   await db.ltrim(LIST_KEY, 0, BOARD.KEEP - 1);

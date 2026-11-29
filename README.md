@@ -61,13 +61,13 @@ The songs come from a Spotify playlist. **Editor → Music → Playlist**, then 
 
 ## The blackboard
 
-The right side of the page (the bottom, on phones) is a blackboard. Any visitor can draw on it in chalk and press **save**; the drawing is stored and everyone after them sees it. Older drawings fade a little so the newest read on top.
+The right side of the page is a blackboard the full height of the window, with the record lying on it (on phones it's a tall board at the end of the page). Any visitor can draw on it in chalk and press **save**; the drawing is stored and everyone after them sees it. Older drawings fade a little so the newest read on top.
 
 - The board keeps the newest 60 drawings; older ones drop off.
 - Limits: 8 saves an hour and 12 a day from one address, 500 a day from everyone, 2,000 points per drawing.
 - Everyone gets the board through a 10-second shared cache, so a new drawing or a deletion reaches other visitors within about 20 seconds.
 - **Cleaning up:** sign in, press **Edit**, then **Hide panel** so the board is clear. Click a line to pick that drawing (it turns red), then **delete picked**. **wipe board** (press twice) clears everything.
-- Drawings are stored as points on a 1000×1000 grid, so they look the same at any screen size. No names or addresses are stored with them.
+- The board is a different shape on every screen. Each drawing is stored as fractions of the board plus the board's shape, so on any screen it keeps its own shape and size relative to the board, sits in the same relative spot, and is never cut off. No names or addresses are stored with drawings.
 
 ## Deploy and test
 

@@ -72,6 +72,18 @@ describe("drawing on the board", () => {
     assert.deepEqual(doodles[0].strokes, [line(0), line(2)]);
   });
 
+  test("a drawing keeps the shape of the board it was drawn on", async () => {
+    await post({ a: 0.61234, strokes: [line()] });
+    await post({ strokes: [line()] });
+    assert.deepEqual((await getDoodles()).map((d) => d.a), [0.612, 1]);
+  });
+
+  for (const a of [0, -1, 0.1, 6, "0.6", null, Infinity]) {
+    test(`rejects a board shape of ${String(a)}`, async () => {
+      assert.equal((await post({ a, strokes: [line()] })).status, 422);
+    });
+  }
+
   test("drawings come back oldest first", async () => {
     await post({ strokes: [line(0)] });
     await post({ strokes: [line(1)] });

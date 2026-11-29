@@ -1,11 +1,12 @@
 /**
  * /api/board — the blackboard on the right of the site.
  *   GET    -> {doodles: [...]} oldest first; anyone
- *   POST   {strokes: [{c, p: [x, y, x, y, …]}]} -> saves a drawing; anyone, rate limited
+ *   POST   {a, strokes: [{c, p: [x, y, x, y, …]}]} -> saves a drawing; anyone, rate limited
+ *          (x, y are 0..1000 fractions of the board; a is its width ÷ height)
  *   DELETE {id} | {all: true} -> removes one drawing, or wipes the board; owner only
  */
 import { requireOwner } from "./_lib/auth.js";
-import { addDrawing, cleanStrokes, countSave, readBoard, removeDrawing, wipeBoard } from "./_lib/board.js";
+import { addDrawing, cleanDrawing, countSave, readBoard, removeDrawing, wipeBoard } from "./_lib/board.js";
 import { clientIp, guard, HttpError, json, readJson, requireSameSiteJson } from "./_lib/http.js";
 
 const MAX_BODY_BYTES = 48_000; // a full 2,000-point drawing is about 20 KB
@@ -24,9 +25,9 @@ export function GET(request) {
 export function POST(request) {
   return guard("board", async () => {
     requireSameSiteJson(request);
-    const strokes = cleanStrokes(await readJson(request, MAX_BODY_BYTES));
+    const drawing = cleanDrawing(await readJson(request, MAX_BODY_BYTES));
     await countSave(clientIp(request));
-    const doodle = await addDrawing(strokes);
+    const doodle = await addDrawing(drawing);
     return json(200, { ok: true, doodle });
   });
 }

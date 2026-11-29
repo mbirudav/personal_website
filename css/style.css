@@ -155,25 +155,27 @@ button.row:focus-visible { outline: 1px solid var(--ink-2); outline-offset: 2px;
 /* =========================================================
    The record and the blackboard
    Narrow screens: the record at the top right, the board after
-   the content. Wide screens: both in a column fixed to the right.
+   the content. Wide screens: the whole right side is the board,
+   the full height of the window, with the record lying on it.
    ========================================================= */
 body { display: flex; flex-direction: column; }
 .side { display: contents; }
 .jog { order: 1; align-self: flex-end; margin: var(--s6) calc(var(--gutter) + 12px) 0 0; }
 main { order: 2; }
-.board-block { order: 3; width: min(520px, 100% - 2 * var(--gutter)); margin: var(--s10) var(--gutter) 0; }
+.board-block { order: 3; margin: var(--s10) var(--gutter) 0; }
 .outro { order: 4; }
 
 .board-head { margin-bottom: var(--s2); }
 .board-hint { margin: 4px 0 0; font-size: 15px; line-height: 22px; color: var(--muted); }
 .board {
-  position: relative; width: 100%; aspect-ratio: 1;
-  border: 6px solid #262626; box-shadow: 0 0 0 1px #3a3a3a, inset 0 0 40px rgba(0, 0, 0, 0.55);
+  --frame: #262626;
+  position: relative; height: min(75vh, 640px);
+  border: 6px solid var(--frame); box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
   background-color: #1a201d; /* slate, with a few chalk-dust smudges */
   background-image:
-    radial-gradient(ellipse 60% 40% at 30% 35%, rgba(255, 255, 255, 0.045), transparent 70%),
-    radial-gradient(ellipse 50% 35% at 75% 68%, rgba(255, 255, 255, 0.035), transparent 70%),
-    radial-gradient(ellipse 90% 18% at 50% 92%, rgba(255, 255, 255, 0.03), transparent 70%);
+    radial-gradient(ellipse 60% 30% at 30% 25%, rgba(255, 255, 255, 0.045), transparent 70%),
+    radial-gradient(ellipse 50% 25% at 72% 60%, rgba(255, 255, 255, 0.035), transparent 70%),
+    radial-gradient(ellipse 90% 12% at 50% 94%, rgba(255, 255, 255, 0.03), transparent 70%);
   touch-action: none; user-select: none; -webkit-user-select: none;
 }
 .board canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
@@ -183,7 +185,8 @@ body.is-editing .board-ink { cursor: pointer; }
   position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--s3);
   text-align: center; font-style: italic; color: rgba(244, 241, 232, 0.35); pointer-events: none;
 }
-.board-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin-top: var(--s2); font-size: 15px; line-height: 22px; }
+.board-tray { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); padding-top: var(--s2); }
+.board-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); font-size: 15px; line-height: 22px; }
 .board-tools button:not(.chalk) { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
 .board-tools button:not(.chalk):hover:not(:disabled) { color: var(--ink); text-decoration-color: currentColor; }
 .board-tools button:disabled { opacity: 0.4; cursor: default; }
@@ -192,41 +195,47 @@ body.is-editing .board-ink { cursor: pointer; }
 .chalks { display: inline-flex; gap: 12px; }
 .chalk { width: 18px; height: 18px; border-radius: 50%; background: var(--chalk); }
 .chalk[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 3px; }
-.board-status { min-height: 22px; margin: var(--s1) 0 0; font-size: 15px; line-height: 22px; color: var(--muted); }
+.board-status { flex: 1 1 12em; min-height: 22px; margin: 0; font-size: 15px; line-height: 22px; color: var(--muted); }
 .board-status.is-error { color: var(--accent); }
 
 @media (min-width: 1080px) {
   :root {
     --side-w: max(360px, 100vw - var(--measure) - 2 * var(--gutter));
-    --record: clamp(140px, 24vh, 260px);
+    --record: clamp(140px, 22vh, 240px);
+    --frame-w: 10px;
   }
   body { padding-right: var(--side-w); }
-  .side {
-    position: fixed; top: 0; right: 0; bottom: 0; z-index: 5; width: var(--side-w);
-    display: grid; grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
-    padding: var(--s4) var(--gutter) var(--s4) var(--s3);
-    text-align: right; /* everything flush right, under the record */
+  .side { position: fixed; top: 0; right: 0; bottom: 0; z-index: 5; width: var(--side-w); display: block; }
+  /* The board fills the column, top to bottom; a frame down its left edge, a chalk ledge along the bottom. */
+  .board-block { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; }
+  .board { flex: 1 1 0; min-height: 0; height: auto; border-width: 0 0 0 var(--frame-w); }
+  .board-tray {
+    flex: none; padding: 12px var(--gutter) 14px var(--s3);
+    border-left: var(--frame-w) solid #262626; border-top: 1px solid #3a3a3a;
+    background: linear-gradient(#2a2a2a, #1d1d1d);
   }
-  body:has(.edit-toggle) .side { padding-bottom: var(--s8); } /* room for the owner's Edit button */
-  .board-block { display: contents; }
-  .jog { grid-row: 1; justify-self: end; margin: 12px 12px var(--s4) 0; }
+  body:has(.edit-toggle) .board-tray { padding-right: 120px; } /* room for the owner's Edit button */
+  .board-status { text-align: right; }
+  /* The record lies on the board, top right; the heading is chalked to its left. */
+  .jog { position: absolute; z-index: 3; top: calc(var(--s4) + 12px); right: calc(var(--gutter) + 12px); margin: 0; }
+  .board-head {
+    position: absolute; z-index: 2; top: var(--s4); left: calc(var(--frame-w) + var(--s3));
+    right: calc(var(--gutter) + var(--record) + 24px + var(--s4));
+    margin: 0; pointer-events: none; /* draw straight through the heading */
+  }
+  body.is-editing .board-head { pointer-events: auto; } /* the owner edits its words in place */
+  .board-head .sec-title { color: rgba(244, 241, 232, 0.75); }
+  .board-hint { color: rgba(244, 241, 232, 0.5); }
   .intro { padding-top: var(--s10); }
-  .board-head { grid-row: 2; }
-  .board-fit { grid-row: 3; min-height: 0; container-type: size; display: flex; justify-content: flex-end; }
-  .board { width: min(100cqw, 100cqh); }
-  .board-tools { grid-row: 4; justify-content: flex-end; }
-  .board-status { grid-row: 5; }
 }
-/* Wider still: the heading moves beside the record, so the board gets that height. */
-@media (min-width: 1376px) {
-  .side { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto auto; column-gap: var(--s4); }
-  .jog { grid-column: 2; grid-row: 1; }
-  .board-head { grid-column: 1; grid-row: 1; align-self: end; margin-bottom: var(--s4); }
-  .board-fit, .board-tools, .board-status { grid-column: 1 / -1; }
-  .board-fit { grid-row: 2; }
-  .board-tools { grid-row: 3; }
-  .board-status { grid-row: 4; }
+/* A narrow board: no room beside the record, so the heading moves down onto the ledge. */
+@media (min-width: 1080px) and (max-width: 1375px) {
+  .board { order: 1; }
+  .board-head {
+    order: 2; position: static; padding: 12px var(--gutter) 0 var(--s3);
+    border-left: var(--frame-w) solid #262626; border-top: 1px solid #3a3a3a; background: #2a2a2a;
+  }
+  .board-tray { order: 3; border-top: 0; background: linear-gradient(#2a2a2a, #1d1d1d); }
 }
 
 /* =========================================================

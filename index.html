@@ -27,8 +27,8 @@
     <button class="next-mini" type="button" id="nextBtn" hidden><span data-path="ui.next">skip</span></button>
   </header>
 
-  <!-- Right side on wide screens: the record, and the blackboard visitors draw on.
-       On narrow screens the record goes to the top and the board to the end. -->
+  <!-- Right side on wide screens: a blackboard the full height of the window, with the
+       record on it. On narrow screens the record goes to the top and the board to the end. -->
   <aside class="side" aria-label="Record and blackboard">
     <div class="jog" id="jog" role="button" tabindex="0" aria-label="Record. Click to play or pause the music; drag to scratch.">
       <div class="platter" id="platter">
@@ -41,22 +41,23 @@
         <h2 class="sec-title" id="boardTitle" data-path="ui.boardTitle">Sign the board</h2>
         <p class="board-hint" data-path="ui.boardHint">Draw something and save it. It stays up for whoever comes next.</p>
       </div>
-      <div class="board-fit">
-        <div class="board" id="board">
-          <canvas class="board-base" aria-hidden="true"></canvas>
-          <canvas class="board-ink" role="img" aria-label="Blackboard. Draw on it with a mouse, pen or finger."></canvas>
-          <p class="board-empty" hidden>Nobody's signed yet. Be the first.</p>
+      <div class="board" id="board">
+        <canvas class="board-base" aria-hidden="true"></canvas>
+        <canvas class="board-ink" role="img" aria-label="Blackboard. Draw on it with a mouse, pen or finger."></canvas>
+        <p class="board-empty" hidden>Nobody's signed yet. Be the first.</p>
+      </div>
+      <!-- The chalk ledge along the bottom of the board. -->
+      <div class="board-tray">
+        <div class="board-tools" id="boardTools">
+          <span class="chalks" role="group" aria-label="Chalk colour"></span>
+          <button type="button" data-board="undo" disabled>undo</button>
+          <button type="button" data-board="clear" disabled>start over</button>
+          <button type="button" class="board-save" data-board="save" disabled>save</button>
+          <button type="button" class="ed-only" data-board="delete" disabled>delete picked</button>
+          <button type="button" class="ed-only" data-board="wipe">wipe board</button>
         </div>
+        <p class="board-status" id="boardStatus" role="status"></p>
       </div>
-      <div class="board-tools" id="boardTools">
-        <span class="chalks" role="group" aria-label="Chalk colour"></span>
-        <button type="button" data-board="undo" disabled>undo</button>
-        <button type="button" data-board="clear" disabled>start over</button>
-        <button type="button" class="board-save" data-board="save" disabled>save</button>
-        <button type="button" class="ed-only" data-board="delete" disabled>delete picked</button>
-        <button type="button" class="ed-only" data-board="wipe">wipe board</button>
-      </div>
-      <p class="board-status" id="boardStatus" role="status"></p>
     </section>
   </aside>
 
