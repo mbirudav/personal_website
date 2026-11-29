@@ -28,7 +28,6 @@
 
   --measure: 760px;        /* width of the text column */
   --record: clamp(180px, 24vw, 320px); /* the turntable, right edge of the page */
-  --record-gap: 48px;
   --gutter: 20px;
   --col-gap: var(--s3);
   --topbar-h: 0px;         /* the top bar scrolls with the page */
@@ -65,10 +64,10 @@ img { display: block; max-width: 100%; }
   max-width: calc(var(--measure) + 2 * var(--gutter));
   padding: var(--s4) var(--gutter) 0;
 }
-.nav { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin-right: auto; }
+.nav { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin-right: auto; }
 .cue { color: var(--muted); }
 .cue:hover, .cue.is-active { color: var(--ink); }
-.now-track { min-width: 0; max-width: 28ch; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; color: var(--muted); }
+.now-track { min-width: 0; max-width: 22ch; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; color: var(--muted); }
 .play-mini, .next-mini { font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
 .play-mini:hover, .next-mini:hover { color: var(--ink); text-decoration-color: currentColor; }
 .play-mini:disabled, .next-mini:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -78,16 +77,11 @@ img { display: block; max-width: 100%; }
    ========================================================= */
 main { padding: 0 var(--gutter); overflow-x: clip; /* the spinning record's square box would add sideways scroll */ }
 .section, .reader { max-width: var(--measure); }
-.intro {
-  display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
-  column-gap: var(--record-gap); align-items: start;
-  padding: var(--s10) 0 0;
-}
-.intro-text { grid-column: 1; grid-row: 1; }
+.intro { max-width: var(--measure); padding: var(--s4) 0 0; }
 
 /* DJ-style waveform strip, edge to edge under the intro. */
 .wave {
-  grid-column: 1 / -1; position: relative;
+  position: relative;
   height: 96px; margin: var(--s8) calc(-1 * var(--gutter)) 0;
   border-top: 1px solid #1c1c1c; border-bottom: 1px solid #1c1c1c;
 }
@@ -99,8 +93,7 @@ main { padding: 0 var(--gutter); overflow-x: clip; /* the spinning record's squa
 
 /* The record: black vinyl, plain paper label, one white cue mark. */
 .jog {
-  grid-column: 2; grid-row: 1; justify-self: end;
-  position: relative; width: var(--record); aspect-ratio: 1; margin: var(--s1) 12px 0 0;
+  position: relative; flex: none; width: var(--record); aspect-ratio: 1;
   border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
   container-type: inline-size; /* label text scales with the record */
 }
@@ -158,6 +151,83 @@ button.row:hover .row-title { text-decoration: underline; text-underline-offset:
 button.row:focus-visible { outline: 1px solid var(--ink-2); outline-offset: 2px; }
 .songs .is-current .row-title::before { content: "\266A  "; }
 .songs .is-current .row-date { color: var(--accent); }
+
+/* =========================================================
+   The record and the blackboard
+   Narrow screens: the record at the top right, the board after
+   the content. Wide screens: both in a column fixed to the right.
+   ========================================================= */
+body { display: flex; flex-direction: column; }
+.side { display: contents; }
+.jog { order: 1; align-self: flex-end; margin: var(--s6) calc(var(--gutter) + 12px) 0 0; }
+main { order: 2; }
+.board-block { order: 3; width: min(520px, 100% - 2 * var(--gutter)); margin: var(--s10) var(--gutter) 0; }
+.outro { order: 4; }
+
+.board-head { margin-bottom: var(--s2); }
+.board-hint { margin: 4px 0 0; font-size: 15px; line-height: 22px; color: var(--muted); }
+.board {
+  position: relative; width: 100%; aspect-ratio: 1;
+  border: 6px solid #262626; box-shadow: 0 0 0 1px #3a3a3a, inset 0 0 40px rgba(0, 0, 0, 0.55);
+  background-color: #1a201d; /* slate, with a few chalk-dust smudges */
+  background-image:
+    radial-gradient(ellipse 60% 40% at 30% 35%, rgba(255, 255, 255, 0.045), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 75% 68%, rgba(255, 255, 255, 0.035), transparent 70%),
+    radial-gradient(ellipse 90% 18% at 50% 92%, rgba(255, 255, 255, 0.03), transparent 70%);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.board canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.board-ink { cursor: crosshair; }
+body.is-editing .board-ink { cursor: pointer; }
+.board-empty {
+  position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--s3);
+  text-align: center; font-style: italic; color: rgba(244, 241, 232, 0.35); pointer-events: none;
+}
+.board-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin-top: var(--s2); font-size: 15px; line-height: 22px; }
+.board-tools button:not(.chalk) { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+.board-tools button:not(.chalk):hover:not(:disabled) { color: var(--ink); text-decoration-color: currentColor; }
+.board-tools button:disabled { opacity: 0.4; cursor: default; }
+.board-tools .board-save:not(:disabled) { color: var(--ink); text-decoration-color: currentColor; }
+.board-tools .ed-only { color: var(--accent); }
+.chalks { display: inline-flex; gap: 12px; }
+.chalk { width: 18px; height: 18px; border-radius: 50%; background: var(--chalk); }
+.chalk[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 3px; }
+.board-status { min-height: 22px; margin: var(--s1) 0 0; font-size: 15px; line-height: 22px; color: var(--muted); }
+.board-status.is-error { color: var(--accent); }
+
+@media (min-width: 1080px) {
+  :root {
+    --side-w: max(360px, 100vw - var(--measure) - 2 * var(--gutter));
+    --record: clamp(140px, 24vh, 260px);
+  }
+  body { padding-right: var(--side-w); }
+  .side {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 5; width: var(--side-w);
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    padding: var(--s4) var(--gutter) var(--s4) var(--s3);
+    text-align: right; /* everything flush right, under the record */
+  }
+  body:has(.edit-toggle) .side { padding-bottom: var(--s8); } /* room for the owner's Edit button */
+  .board-block { display: contents; }
+  .jog { grid-row: 1; justify-self: end; margin: 12px 12px var(--s4) 0; }
+  .intro { padding-top: var(--s10); }
+  .board-head { grid-row: 2; }
+  .board-fit { grid-row: 3; min-height: 0; container-type: size; display: flex; justify-content: flex-end; }
+  .board { width: min(100cqw, 100cqh); }
+  .board-tools { grid-row: 4; justify-content: flex-end; }
+  .board-status { grid-row: 5; }
+}
+/* Wider still: the heading moves beside the record, so the board gets that height. */
+@media (min-width: 1376px) {
+  .side { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto auto; column-gap: var(--s4); }
+  .jog { grid-column: 2; grid-row: 1; }
+  .board-head { grid-column: 1; grid-row: 1; align-self: end; margin-bottom: var(--s4); }
+  .board-fit, .board-tools, .board-status { grid-column: 1 / -1; }
+  .board-fit { grid-row: 2; }
+  .board-tools { grid-row: 3; }
+  .board-status { grid-row: 4; }
+}
 
 /* =========================================================
    Footer: contact, the Spotify player, fine print
@@ -270,18 +340,14 @@ body.has-panel .edit-toggle { right: calc(min(440px, 100vw) + var(--s2)); }
 /* =========================================================
    Small screens
    ========================================================= */
-/* Phones: the record sits at the top right, above the intro text. */
 @media (max-width: 600px) {
-  .intro { grid-template-columns: minmax(0, 1fr); }
-  .jog { grid-column: 1; grid-row: 1; --record: min(200px, 52vw); margin: 0 12px var(--s4) 0; }
-  .intro-text { grid-row: 2; }
+  .jog { --record: min(200px, 52vw); margin-top: var(--s4); }
   .wave { height: 72px; margin-top: var(--s6); }
 }
 @media (max-width: 600px) {
   .topbar { flex-wrap: wrap; row-gap: var(--s1); }
   .nav { gap: var(--s1) var(--s3); width: 100%; }
   .now-track { max-width: 60vw; }
-  .intro { padding-top: var(--s8); }
   .row { flex-wrap: wrap; }
   .row-main { flex-basis: 100%; }
   .row-sub { display: block; }

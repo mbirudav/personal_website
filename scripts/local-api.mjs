@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const PORT = Number(process.env.PORT || 8200);
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json" };
-const API = new Set(["content", "session", "upload", "playlist"]);
+const API = new Set(["content", "session", "upload", "playlist", "board"]);
 
 if (!process.env.EDIT_PASSWORD) throw new Error("Set EDIT_PASSWORD");
 process.env.SESSION_SECRET ||= randomBytes(32).toString("hex");
@@ -24,12 +24,14 @@ const { useStoreForTests } = await import("../api/_lib/store.js");
 const kv = new Map();
 useStoreForTests({
   get: async (k) => (kv.has(k) ? kv.get(k) : null),
-  set: async (k, v) => kv.set(k, v),
+  set: async (k, v, opts) => { if (!(opts && opts.nx && kv.has(k))) kv.set(k, v); return "OK"; },
   del: async (k) => kv.delete(k),
   incr: async (k) => { const n = Number(kv.get(k) || 0) + 1; kv.set(k, String(n)); return n; },
   expire: async () => 1,
   lpush: async (k, v) => kv.set(k, [v, ...(kv.get(k) || [])]),
   ltrim: async (k, a, b) => kv.set(k, (kv.get(k) || []).slice(a, b + 1)),
+  lrange: async (k, a, b) => (kv.get(k) || []).slice(a, b === -1 ? undefined : b + 1),
+  lrem: async (k, n, v) => { const list = kv.get(k) || []; const i = list.indexOf(v); if (i >= 0) kv.set(k, list.filter((_, j) => j !== i)); return i >= 0 ? 1 : 0; },
 });
 
 async function api(name, req, res) {
@@ -38,7 +40,7 @@ async function api(name, req, res) {
   if (!handler) return void res.writeHead(405).end();
   const chunks = [];
   for await (const c of req) chunks.push(c);
-  const request = new Request(`http://127.0.0.1:${PORT}${req.url}`, {
+  const request = new Request(`http://${req.headers.host || `127.0.0.1:${PORT}`}${req.url}`, {
     method: req.method,
     headers: req.headers,
     body: ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks),

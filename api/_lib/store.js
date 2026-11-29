@@ -32,6 +32,9 @@ function db() {
   return client;
 }
 
+/** The Redis client, for other stores that share the database (the blackboard). */
+export const database = () => db();
+
 const parse = (raw) => (raw == null ? null : typeof raw === "string" ? JSON.parse(raw) : raw);
 
 /** {version, savedAt, data}, or null when nothing has been saved yet. */

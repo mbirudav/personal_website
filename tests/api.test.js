@@ -26,7 +26,7 @@ function memoryRedis() {
   return {
     kv,
     get: async (k) => (kv.has(k) ? kv.get(k) : null),
-    set: async (k, v) => kv.set(k, v),
+    set: async (k, v, opts) => { if (!(opts && opts.nx && kv.has(k))) kv.set(k, v); return "OK"; },
     del: async (k) => kv.delete(k),
     incr: async (k) => { const n = Number(kv.get(k) || 0) + 1; kv.set(k, String(n)); return n; },
     expire: async () => 1,

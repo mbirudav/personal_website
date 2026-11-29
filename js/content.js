@@ -206,7 +206,9 @@ window.SITE_CONTENT = {
     "visit": "see it",
     "musicHint": "The songs that play on this site. Click one to play it.",
     "fullPlaylist": "Full playlist on Spotify",
-    "nowPlaying": "playing"
+    "nowPlaying": "playing",
+    "boardTitle": "Sign the board",
+    "boardHint": "Draw something and save it. It stays up for whoever comes next."
   },
   "about": "I'm Mar. I'm a freshman at Carnegie Mellon studying Statistics and Machine Learning, plus AI. [TODO: ask Mar: is AI a second major, a minor, or something else?]\n\nI DJ as DJ Mars, mostly desi parties. That's also how I got into audio tech. A lot of what I build starts with a problem I hit while DJing.\n\nOutside music it's brain-computer interfaces and startups. [TODO: ask Mar: what hooks you about BCI, in one line]\n\n[TODO: ask Mar: one opinion you hold that most people around you don't, or the thing you're obsessed with this month]",
   "reading": [

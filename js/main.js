@@ -211,6 +211,7 @@
     setupSongList(engine);
     Site.createTurntable({ engine });
     Site.createWaveform({ engine });
+    Site.createBoard();
     setupAutoplay(engine);
     Site.reader.init();
     if (Site.initEditor) Site.initEditor(Site.store);

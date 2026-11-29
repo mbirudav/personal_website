@@ -49,9 +49,21 @@ export async function readJson(request, maxBytes) {
   }
 }
 
-/** Caller's address for rate limiting; IPv6 is grouped by /64, since one user usually owns a whole /64. */
+/** The eight groups of an IPv6 address, with "::" expanded ("2001:db8::1" -> 2001,db8,0,0,0,0,0,1). */
+function ipv6Groups(ip) {
+  const [head, tail] = ip.split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  const fill = tail === undefined ? [] : Array(Math.max(0, 8 - left.length - right.length)).fill("0");
+  return [...left, ...fill, ...right].map((g) => (g || "0").toLowerCase().replace(/^0+(?=.)/, ""));
+}
+
+/**
+ * Caller's address for rate limiting. Vercel sets x-forwarded-for itself, so the first entry is the
+ * real client. IPv6 is grouped by /64, since one user usually owns a whole /64.
+ */
 export function clientIp(request) {
   const fwd = request.headers.get("x-forwarded-for") || "";
   const ip = fwd.split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
-  return ip.includes(":") ? `${ip.split(":").slice(0, 4).join(":")}::/64` : ip;
+  return ip.includes(":") ? `${ipv6Groups(ip).slice(0, 4).join(":")}::/64` : ip;
 }

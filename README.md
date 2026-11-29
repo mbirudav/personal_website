@@ -1,6 +1,6 @@
 # personal-site
 
-DJ-themed personal site. Static HTML/CSS/JS plus four small Vercel functions in `api/`.
+DJ-themed personal site. Static HTML/CSS/JS plus five small Vercel functions in `api/`.
 Content lives in a Redis database (Upstash, connected through Vercel); images and videos in Vercel Blob.
 
 ## Edit the live site
@@ -59,6 +59,16 @@ The songs come from a Spotify playlist. **Editor → Music → Playlist**, then 
 - Safari may block auto-advance to the next song without a click (Spotify documents this).
 - With no songs, the site plays its built-in synth beat.
 
+## The blackboard
+
+The right side of the page (the bottom, on phones) is a blackboard. Any visitor can draw on it in chalk and press **save**; the drawing is stored and everyone after them sees it. Older drawings fade a little so the newest read on top.
+
+- The board keeps the newest 60 drawings; older ones drop off.
+- Limits: 8 saves an hour and 12 a day from one address, 500 a day from everyone, 2,000 points per drawing.
+- Everyone gets the board through a 10-second shared cache, so a new drawing or a deletion reaches other visitors within about 20 seconds.
+- **Cleaning up:** sign in, press **Edit**, then **Hide panel** so the board is clear. Click a line to pick that drawing (it turns red), then **delete picked**. **wipe board** (press twice) clears everything.
+- Drawings are stored as points on a 1000×1000 grid, so they look the same at any screen size. No names or addresses are stored with them.
+
 ## Deploy and test
 
 ```sh
@@ -78,6 +88,7 @@ vercel dev        # run locally against the same database (edits there are live)
 | `api/session.js` | Sign in / out |
 | `api/upload.js` | Upload tokens for Vercel Blob (owner) |
 | `api/playlist.js` | Reads a Spotify playlist for import (owner) |
+| `api/board.js` | The blackboard: read and draw (anyone, rate limited), delete or wipe (owner) |
 | `api/_lib/` | Password check, database, validation, Spotify parsing |
 | `js/content.js` | Starter content, shown until the first save |
 | `js/editor.js` | Sign-in box, edit mode, inline editing, save, uploads |
@@ -87,6 +98,7 @@ vercel dev        # run locally against the same database (edits there are live)
 | `js/markdown.js` | Markdown → page |
 | `js/media.js` | Images/videos/embeds, page addresses |
 | `js/spotify.js` | Shuffled Spotify playback |
+| `js/board.js` | The blackboard: chalk drawing, save, owner clean-up |
 | `js/beat.js` | Built-in synth beat + waveform model |
 | `js/deck.js` | Hero record, waveform, BPM/key/time readout |
 | `js/render.js` | Builds the home sections from content |
