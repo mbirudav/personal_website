@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const PORT = Number(process.env.PORT || 8200);
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json" };
-const API = new Set(["content", "session", "upload", "playlist", "board"]);
+const API = new Set(["content", "session", "upload", "board"]);
 
 if (!process.env.EDIT_PASSWORD) throw new Error("Set EDIT_PASSWORD");
 process.env.SESSION_SECRET ||= randomBytes(32).toString("hex");

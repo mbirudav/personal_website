@@ -51,11 +51,6 @@
   function validate(draft) {
     const errors = [];
     if (!String(draft.name || "").trim()) errors.push("Name can't be empty.");
-    (Site.getIn(draft, "music.songs") || []).forEach((s, i) => {
-      if (!Site.parseTrackId(s && s.url)) errors.push(`Song ${i + 1} needs a Spotify track link.`);
-    });
-    const playlist = String(Site.getIn(draft, "music.playlist") || "").trim();
-    if (playlist && !Site.parsePlaylistId(playlist)) errors.push("The playlist link isn't a Spotify playlist link.");
     return errors;
   }
 

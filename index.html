@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Maruthi Birudavolu</title>
-  <meta name="description" content="Maruthi Birudavolu: writing, projects, people, reading, and music.">
+  <meta name="description" content="Maruthi Birudavolu: writing, projects, people, reading, and Dj_Mar.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='24' font-family='Times New Roman,serif' font-size='24' font-weight='700' text-anchor='middle' fill='%23fff'%3Em%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
@@ -20,22 +20,13 @@
       <a class="cue" href="#projects" data-cue="3">projects</a>
       <a class="cue" href="#people" data-cue="4">people</a>
       <a class="cue" href="#reading" data-cue="5">reading</a>
-      <a class="cue" href="#music" data-cue="6">music</a>
+      <a class="cue" href="#/dj" data-cue="6">Dj_Mar</a>
     </nav>
-    <span class="now-track" id="trackVal" aria-live="polite"></span>
-    <button class="play-mini" type="button" data-play aria-pressed="false" aria-label="Play the music"><span class="txt" data-path="ui.play">play</span></button>
-    <button class="next-mini" type="button" id="nextBtn" hidden><span data-path="ui.next">skip</span></button>
   </header>
 
-  <!-- Right side on wide screens: a blackboard the full height of the window, with the
-       record on it. On narrow screens the record goes to the top and the board to the end. -->
-  <aside class="side" aria-label="Record and blackboard">
-    <div class="jog" id="jog" role="button" tabindex="0" aria-label="Record. Click to play or pause the music; drag to scratch.">
-      <div class="platter" id="platter">
-        <div class="label"><span data-path="initials">MB</span><small>33⅓</small></div>
-        <div class="marker"></div>
-      </div>
-    </div>
+  <!-- Right side on wide screens: a blackboard the full height of the window.
+       On narrow screens the board goes to the end of the page. -->
+  <aside class="side" aria-label="Blackboard">
     <section class="board-block" id="guestbook" aria-labelledby="boardTitle">
       <div class="board-head">
         <h2 class="sec-title" id="boardTitle" data-path="ui.boardTitle">Sign the board</h2>
@@ -67,10 +58,6 @@
         <p class="tagline" data-path="tagline"></p>
         <p class="about" data-path="about" data-multiline></p>
       </div>
-      <div class="wave" aria-hidden="true">
-        <canvas id="wave"></canvas>
-        <span class="wave-label" id="waveLabel"></span>
-      </div>
     </section>
 
     <section id="blog" class="section" data-section>
@@ -96,19 +83,12 @@
       <ul class="rows" id="readingList"></ul>
     </section>
 
-    <section id="music" class="section" data-section>
-      <div class="sec-head"><h2 class="sec-title" data-path="ui.sections.music">Music</h2></div>
-      <p class="sec-note"><span data-path="ui.musicHint">The songs that play on this site. Click one to play it.</span> <a id="playlistLink" target="_blank" rel="noopener" hidden><span data-path="ui.fullPlaylist">Full playlist on Spotify</span></a></p>
-      <ol class="rows songs" id="songList"></ol>
-    </section>
-
-    <!-- One post or project, at #/blog/<slug> or #/projects/<slug> -->
+    <!-- One post or project (#/blog/<slug>, #/projects/<slug>), or the Dj_Mar page (#/dj) -->
     <article id="reader" class="reader" hidden></article>
   </main>
 
   <footer class="outro">
     <p class="contact"><a id="contactEmail" href="#"></a><span id="contactLinks"></span></p>
-    <div class="player" id="player" hidden><div id="spotifyMount"></div></div>
     <p class="fine" data-path="footer"></p>
   </footer>
 
@@ -116,11 +96,7 @@
   <script src="js/util.js"></script>
   <script src="js/media.js"></script>
   <script src="js/markdown.js"></script>
-  <script src="js/beat.js"></script>
-  <script src="js/spotify.js"></script>
   <script src="js/render.js"></script>
-  <script src="js/turntable.js"></script>
-  <script src="js/waveform.js"></script>
   <script src="js/board.js"></script>
   <script src="js/reader.js"></script>
   <script src="js/writer.js"></script>

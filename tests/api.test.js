@@ -11,8 +11,6 @@ const { useStoreForTests } = await import("../api/_lib/store.js");
 const session = await import("../api/session.js");
 const content = await import("../api/content.js");
 const upload = await import("../api/upload.js");
-const playlist = await import("../api/playlist.js");
-const { parseEmbedPage } = await import("../api/_lib/spotify.js");
 const { validateContent } = await import("../api/_lib/validate.js");
 
 const ORIGIN = "https://site.example";
@@ -209,31 +207,5 @@ describe("upload", () => {
     assert.match("media/my-shot.png", upload.UPLOAD_PATH_RE);
     assert.match("media/clip-2.mov", upload.UPLOAD_PATH_RE);
     for (const name of ["media/x.html", "media/../x.png", "other/x.png", "media/.png", "media/A.png"]) assert.doesNotMatch(name, upload.UPLOAD_PATH_RE);
-  });
-});
-
-describe("playlist", () => {
-  test("visitors can't use the importer", async () => {
-    const res = await playlist.GET(req("GET", "/api/playlist?url=x"));
-    assert.equal(res.status, 401);
-  });
-
-  test("a non-playlist link is rejected before calling Spotify", async () => {
-    const cookie = await signIn();
-    const res = await playlist.GET(req("GET", `/api/playlist?url=${encodeURIComponent(TRACK)}`, { cookie }));
-    assert.equal(res.status, 422);
-  });
-
-  test("parses tracks out of the embed page and skips non-tracks", () => {
-    const next = { props: { pageProps: { state: { data: { entity: { name: "Mix", trackList: [
-      { uri: "spotify:track:4uLU6hMCjMI75M1A2tKUQC", title: "Song", subtitle: "A, B" },
-      { uri: "spotify:episode:xyz", title: "Podcast" },
-    ] } } } } } };
-    const html = `<html><script id="__NEXT_DATA__" type="application/json">${JSON.stringify(next)}</script></html>`;
-    assert.deepEqual(parseEmbedPage(html), { name: "Mix", tracks: [{ url: TRACK, title: "Song", artist: "A, B" }] });
-  });
-
-  test("a changed page format gives a clear error", () => {
-    assert.throws(() => parseEmbedPage("<html></html>"), /format changed/);
   });
 });

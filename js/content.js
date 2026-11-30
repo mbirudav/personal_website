@@ -6,69 +6,8 @@
  */
 window.SITE_CONTENT = {
   "name": "Maruthi Birudavolu",
-  "initials": "MB",
   "tagline": "CMU freshman. Into ML, brain-computer interfaces, and audio. I DJ as DJ Mars.",
   "footer": "© 2026 Maruthi Birudavolu",
-  "music": {
-    "playlist": "https://open.spotify.com/playlist/3DxHYsaN34SOV8O5WT1REj",
-    "autoplay": true,
-    "intro": {
-      "title": "Intro (Original Mix)",
-      "bpm": 124,
-      "key": "8A"
-    },
-    "songs": [
-      {
-        "url": "https://open.spotify.com/track/787rCZF9i4L1cXGMkdyIk4",
-        "title": "LVL",
-        "artist": "A$AP Rocky",
-        "bpm": 124,
-        "key": ""
-      },
-      {
-        "url": "https://open.spotify.com/track/1aklRy3btsbucImSXvR2SY",
-        "title": "Stereo Love - Original",
-        "artist": "Edward Maya, Vika Jigulina",
-        "bpm": 124,
-        "key": ""
-      },
-      {
-        "url": "https://open.spotify.com/track/3LUWWox8YYykohBbHUrrxd",
-        "title": "We R Who We R",
-        "artist": "Kesha",
-        "bpm": 124,
-        "key": ""
-      },
-      {
-        "url": "https://open.spotify.com/track/0U10zFw4GlBacOy9VDGfGL",
-        "title": "We Found Love",
-        "artist": "Rihanna, Calvin Harris",
-        "bpm": 124,
-        "key": ""
-      },
-      {
-        "url": "https://open.spotify.com/track/19Ym5Sg0YyOCa6ao21bdoG",
-        "title": "Gypsy",
-        "artist": "Fleetwood Mac",
-        "bpm": 124,
-        "key": ""
-      },
-      {
-        "url": "https://open.spotify.com/track/2Xtsv7BUMrNodQWH2JPOc0",
-        "title": "Caravan",
-        "artist": "John Wasson",
-        "bpm": 124,
-        "key": ""
-      },
-      {
-        "url": "https://open.spotify.com/track/4EivmOT13NMpNSfTKn9p4s",
-        "title": "Like That (feat. Gucci Mane)",
-        "artist": "Doja Cat, Gucci Mane",
-        "bpm": 124,
-        "key": ""
-      }
-    ]
-  },
   "meta": [
     {
       "label": "Based in",
@@ -187,16 +126,12 @@ window.SITE_CONTENT = {
   },
   "ui": {
     "kicker": "Side A · Track 01",
-    "play": "play",
-    "pause": "pause",
-    "next": "skip",
     "seeWork": "See the work",
     "sections": {
       "blog": "Writing",
       "projects": "Projects",
       "people": "People",
-      "reading": "Reading",
-      "music": "Music"
+      "reading": "Reading"
     },
     "lineupHint": "Select a name",
     "outroKicker": "Outro · Contact",
@@ -204,9 +139,6 @@ window.SITE_CONTENT = {
     "allPosts": "all writing",
     "allProjects": "all projects",
     "visit": "see it",
-    "musicHint": "The songs that play on this site. Click one to play it.",
-    "fullPlaylist": "Full playlist on Spotify",
-    "nowPlaying": "playing",
     "boardTitle": "Sign the board"
   },
   "about": "I'm Mar. I'm a freshman at Carnegie Mellon studying Statistics and Machine Learning, plus AI. [TODO: ask Mar: is AI a second major, a minor, or something else?]\n\nI DJ as DJ Mars, mostly desi parties. That's also how I got into audio tech. A lot of what I build starts with a problem I hit while DJing.\n\nOutside music it's brain-computer interfaces and startups. [TODO: ask Mar: what hooks you about BCI, in one line]\n\n[TODO: ask Mar: one opinion you hold that most people around you don't, or the thing you're obsessed with this month]",

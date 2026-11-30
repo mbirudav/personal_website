@@ -94,30 +94,6 @@
     }), b.href, `reading.${i}.title`)));
   }
 
-  /**
-   * The site's songs. Each row is a button with data-song=<track id>; main.js
-   * plays that song on click and marks the one playing. Titles and artists are
-   * edited in the Music part of the editor panel, so these rows carry no data-path
- * (el() skips the undefined paths).
-   */
-  function renderMusic(music) {
-    const root = Site.byId("songList");
-    root.textContent = "";
-    Site.parseSongs(music.songs).forEach((s) => {
-      const line = row("button", { type: "button", "data-song": s.id }, {
-        title: { text: s.title || "Untitled" },
-        sub: { text: s.artist || "" },
-        side: { text: "" },
-      });
-      root.append(el("li", null, [line]));
-      if (!s.title) Site.fetchTrackInfo(s.id).then((info) => { if (info.title) line.querySelector(".row-title").textContent = info.title; });
-    });
-    const link = Site.byId("playlistLink");
-    const playlist = String(music.playlist || "").trim();
-    link.hidden = !hasLink(playlist);
-    if (!link.hidden) link.href = safeHref(playlist);
-  }
-
   function renderOutro(c) {
     const email = Site.byId("contactEmail");
     email.textContent = c.contact.email;
@@ -148,8 +124,6 @@
     renderProjects(c.projects || []);
     renderPeople(c.people || []);
     renderReading(c.reading || []);
-    renderMusic(c.music || {});
-    window.dispatchEvent(new Event("site:lists"));
   };
 
   Site.render = function render(c) {

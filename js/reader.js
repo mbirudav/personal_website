@@ -1,7 +1,7 @@
 /*
- * reader.js — the page for one blog post (#/blog/<slug>) or one project
- * (#/projects/<slug>). It replaces the home sections in place, so the music
- * keeps playing while you read.
+ * reader.js — the page for one blog post (#/blog/<slug>), one project
+ * (#/projects/<slug>), or the Dj_Mar page (#/dj). It replaces the home
+ * sections in place; the blackboard stays.
  *
  * In edit mode the post body becomes a writer and project media gets upload,
  * caption and remove controls. All reads go through Site.store, so unsaved
@@ -18,6 +18,8 @@
     projects: { list: "projects", prefix: "project", href: (k) => Site.projectHref(k), back: "ui.allProjects", backHash: "#projects", noun: "project" },
   };
   const CONFIRM_MS = 3000;
+  const DJ_HASH = "#/dj";
+  const DJ_TITLE = "Dj_Mar";
 
   let view = null; // { section: "blog" | "projects", index }
   let homeScroll = 0;
@@ -27,6 +29,7 @@
   const ui = (path, fallback) => Site.getIn(content(), path) || fallback;
 
   function parseRoute(hash) {
+    if (hash === DJ_HASH) return { section: "dj" };
     const m = ROUTE_RE.exec(hash || "");
     if (!m) return null;
     const kind = KINDS[m[1]];
@@ -181,6 +184,31 @@
     ];
   }
 
+  /** The Dj_Mar page. A placeholder for now. */
+  function djView() {
+    return [
+      el("aside", { class: "rd-rail" }, [
+        el("a", { class: "rd-back", href: "#intro" }, [el("span", { "aria-hidden": "true", text: "← " }), el("span", { text: "home" })]),
+      ]),
+      el("div", { class: "rd-main" }, [
+        el("h1", { class: "rd-title", text: DJ_TITLE }),
+        el("p", { class: "rd-dek", text: "Coming soon." }),
+      ]),
+    ];
+  }
+
+  function itemParts(c) {
+    const kind = KINDS[view.section];
+    const items = c[kind.list] || [];
+    const item = items[view.index];
+    if (!item) return notFound(kind);
+    // Keep the address in step when a title (and so its slug) changes.
+    const href = kind.href(Site.routeKeys(items, kind.prefix)[view.index]);
+    if (location.hash !== href) history.replaceState(null, "", href);
+    document.title = `${item.title || "Untitled"} · ${c.name}`;
+    return (view.section === "blog" ? postView : projectView)(item, view.index, items);
+  }
+
   // ------------------------------------------------------------ render + routing
 
   function render() {
@@ -193,16 +221,13 @@
       document.title = c.name;
       return;
     }
-    const kind = KINDS[view.section];
-    const items = c[kind.list] || [];
-    const item = items[view.index];
-    if (item) {
-      // Keep the address in step when a title (and so its slug) changes.
-      const href = kind.href(Site.routeKeys(items, kind.prefix)[view.index]);
-      if (location.hash !== href) history.replaceState(null, "", href);
-      document.title = `${item.title || "Untitled"} · ${c.name}`;
+    let parts;
+    if (view.section === "dj") {
+      document.title = `${DJ_TITLE} · ${c.name}`;
+      parts = djView();
+    } else {
+      parts = itemParts(c);
     }
-    const parts = item ? (view.section === "blog" ? postView : projectView)(item, view.index, items) : notFound(kind);
     root.append(el("div", { class: "wrap rd-grid" }, parts));
     if (Site.onViewRendered) Site.onViewRendered(root);
   }
@@ -235,11 +260,12 @@
     /** Address of the open post/project as it will be in `data` (used before reloading after a save). */
     hrefIn(data) {
       if (!view) return null;
+      if (view.section === "dj") return DJ_HASH;
       const kind = KINDS[view.section];
       const key = Site.routeKeys(data[kind.list], kind.prefix)[view.index];
       return key ? kind.href(key) : kind.backHash;
     },
-    /** "blog" | "projects" while a post/project is open, else null. */
+    /** "blog" | "projects" while a post/project is open, "dj" on the Dj_Mar page, else null. */
     section: () => (view ? view.section : null),
     /** Open an item by index (used right after creating a new post). */
     open(section, index) {

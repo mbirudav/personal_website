@@ -96,9 +96,7 @@ body.is-editing [data-placeholder]:empty::before { content: attr(data-placeholde
 /* panel additions */
 .ed-check { grid-template-columns: auto 1fr; align-items: center; column-gap: var(--s1); }
 .ed-check .ed-hint { grid-column: 1 / -1; }
-.ed-import { display: grid; gap: var(--s1); justify-items: start; }
 .ed-field > label.ed-btn { display: inline-flex; align-items: center; justify-self: start; cursor: pointer; }
-.ed-songs > summary { padding: var(--s1) 0; cursor: pointer; font-weight: 500; }
 
 @media (max-width: 600px) {
   .rd-nav { grid-template-columns: 1fr; }
